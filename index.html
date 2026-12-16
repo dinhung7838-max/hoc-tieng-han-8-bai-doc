@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Tiếng Hàn – 8 Bài Đọc & Nghĩa Từng Từ Vựng</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (UI & Tiếng Việt) + Noto Sans KR (Tiếng Hàn sắc nét) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            kr: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Tùy chỉnh thanh cuộn tinh tế & hiệu ứng mượt */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Cỡ chữ động cho phần bài đọc tiếng Hàn */
+    :root {
+      --kr-size: 1.18rem;
+      --gloss-size: 0.72rem;
+    }
+    .kr-word-text {
+      font-size: var(--kr-size);
+      line-height: 1.45;
+    }
+    .gloss-label {
+      font-size: var(--gloss-size);
+      line-height: 1.2;
+    }
+    /* Hiệu ứng highlight câu đang phát âm */
+    .speaking-sentence {
+      box-shadow: 0 0 0 2px #6366f1;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-200 dark:selection:bg-indigo-800">
+
+  <!-- ==================== HEADER STICKY & THANH CÔNG CỤ TỔNG ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+      <!-- Hàng 1: Thương hiệu + Nút Ẩn/Hiện Nghĩa Tổng + Tiện ích -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Logo & Tiêu đề -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-kr font-bold text-lg shadow-md shadow-indigo-500/20 shrink-0">
+            한
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+              Học Tiếng Hàn Cơ Bản
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+              8 Bài Đọc • Chạm từng từ để xem nghĩa
+            </p>
+          </div>
+        </div>
+
+        <!-- Nút ẨN / HIỆN NGHĨA TIẾNG VIỆT TỔNG (Nổi bật nhất) -->
+        <div class="flex items-center gap-2 order-3 sm:order-2 w-full sm:w-auto justify-between sm:justify-center">
+          <button
+            id="btnMasterToggle"
+            type="button"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 shadow-sm active:scale-95 bg-indigo-600 hover:bg-indigo-700 text-white"
+            aria-pressed="true"
+          >
+            <svg id="iconMasterEye" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span id="textMasterToggle">Ẩn Nghĩa Tiếng Việt Tổng</span>
+          </button>
+
+          <!-- Hai nút phụ: Nghĩa từng từ & Dịch câu -->
+          <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+            <button
+              id="btnToggleWordGloss"
+              type="button"
+              title="Bật/tắt nghĩa ngay dưới từng từ vựng"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all"
+            >
+              Từ vựng
+            </button>
+            <button
+              id="btnToggleSentenceTrans"
+              type="button"
+              title="Bật/tắt bản dịch tiếng Việt cả câu"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all"
+            >
+              Dịch câu
+            </button>
+          </div>
+        </div>
+
+        <!-- Tiện ích: Cỡ chữ + Dark Mode -->
+        <div class="flex items-center gap-1.5 order-2 sm:order-3">
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1">
+            <button id="btnFontDown" type="button" title="Giảm cỡ chữ" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition">
+              A-
+            </button>
+            <button id="btnFontUp" type="button" title="Tăng cỡ chữ" class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition">
+              A+
+            </button>
+          </div>
+
+          <button id="btnThemeToggle" type="button" title="Đổi giao diện Sáng / Tối" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-amber-300 transition">
+            <!-- Icon Mặt Trăng / Mặt Trời -->
+            <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+            <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh chọn bài nhanh cho Mobile / Tablet -->
+      <nav id="mobileLessonNav" class="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pt-2.5 pb-0.5 mt-2 border-t border-slate-100 dark:border-slate-800/80" aria-label="Danh sách bài học di động">
+        <!-- Render bằng JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== BỐ CỤC CHÍNH (SIDEBAR + NỘI DUNG) ==================== -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-7">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- SIDEBAR DANH SÁCH 8 BÀI (DESKTOP) -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-24 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-3.5 shadow-sm">
+          <div class="flex items-center justify-between px-2 pb-3 mb-2 border-b border-slate-100 dark:border-slate-800">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Danh sách 8 bài học
+            </h2>
+            <span id="progressBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
+              0/8
+            </span>
+          </div>
+          <nav id="desktopLessonNav" class="space-y-1.5" aria-label="Danh sách bài học máy tính">
+            <!-- Render bằng JS -->
+          </nav>
+        </div>
+
+        <!-- Mẹo học tập -->
+        <div class="bg-gradient-to-br from-indigo-50 to-sky-50 dark:from-indigo-950/50 dark:to-slate-900 rounded-2xl border border-indigo-100 dark:border-indigo-900/50 p-4 text-xs text-slate-600 dark:text-slate-300 space-y-2">
+          <div class="font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+            <span>💡</span> Mẹo học hiệu quả
+          </div>
+          <p class="leading-relaxed">
+            Nhấn <strong>"Ẩn Nghĩa Tiếng Việt Tổng"</strong> để tự luyện đọc hiểu. Nếu quên từ nào, chỉ cần <strong>chạm trực tiếp vào từ tiếng Hàn</strong> đó để xem nghĩa và nghe phát âm chuẩn!
+          </p>
+        </div>
+      </aside>
+
+      <!-- KHU VỰC NỘI DUNG BÀI HỌC -->
+      <main class="lg:col-span-9 space-y-5 pb-28">
+        <!-- Thẻ Tiêu Đề Bài Học (Hero Card) -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="lessonBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">
+                  BÀI 1
+                </span>
+                <span id="lessonStats" class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  0 câu • 0 từ vựng
+                </span>
+              </div>
+              <h2 id="lessonTitleKo" class="text-xl sm:text-2xl font-kr font-bold text-slate-900 dark:text-white leading-snug">
+                자기소개
+              </h2>
+              <p id="lessonTitleVi" class="text-sm sm:text-base text-indigo-600 dark:text-indigo-400 font-medium">
+                Giới thiệu bản thân
+              </p>
+            </div>
+
+            <!-- Nhóm nút điều khiển bài học: Nghe toàn bài + Đánh dấu đã học -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                id="btnPlayLesson"
+                type="button"
+                class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:hover:bg-emerald-900/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800 transition active:scale-95"
+              >
+                <svg id="iconPlayLesson" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span id="textPlayLesson">Nghe cả bài</span>
+              </button>
+
+              <button
+                id="btnSpeedToggle"
+                type="button"
+                title="Đổi tốc độ đọc tiếng Hàn"
+                class="px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+              >
+                0.9x
+              </button>
+
+              <button
+                id="btnMarkDone"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition active:scale-95"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span id="textMarkDone">Đánh dấu xong</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab chuyển chế độ: Bài Đọc Tương Tác vs Bảng Từ Vựng -->
+          <div class="flex items-center gap-2 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <button
+              id="tabReading"
+              type="button"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition"
+            >
+              <span>📖</span> Bài đọc & Nghĩa từng từ
+            </button>
+            <button
+              id="tabVocab"
+              type="button"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition"
+            >
+              <span>🗂️</span> Bảng từ vựng bài này
+            </button>
+          </div>
+        </section>
+
+        <!-- CHẾ ĐỘ 1: BÀI ĐỌC TƯƠNG TÁC -->
+        <section id="readingContainer" class="space-y-4">
+          <!-- Render các đoạn văn và câu bằng JS -->
+        </section>
+
+        <!-- CHẾ ĐỘ 2: BẢNG TỪ VỰNG TỔNG HỢP CỦA BÀI -->
+        <section id="vocabContainer" class="hidden space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                  Từ vựng xuất hiện trong bài
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  Khi đang ẩn nghĩa tổng, bạn có thể nhấn vào từng thẻ từ để tự kiểm tra trí nhớ.
+                </p>
+              </div>
+              <div class="relative w-full sm:w-64">
+                <input
+                  id="vocabSearchInput"
+                  type="text"
+                  placeholder="Tìm từ tiếng Hàn hoặc tiếng Việt..."
+                  class="w-full pl-9 pr-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition"
+                />
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+                </svg>
+              </div>
+            </div>
+
+            <div id="vocabGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <!-- Render thẻ từ vựng bằng JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Thanh chuyển Bài Trước / Bài Sau -->
+        <div class="flex items-center justify-between gap-3 pt-2">
+          <button
+            id="btnPrevLesson"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 text-slate-700 dark:text-slate-200 shadow-sm transition disabled:opacity-40 disabled:pointer-events-none"
+          >
+            <span>←</span> <span id="labelPrevLesson">Bài trước</span>
+          </button>
+          <button
+            id="btnNextLesson"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition disabled:opacity-40 disabled:pointer-events-none"
+          >
+            <span id="labelNextLesson">Bài tiếp theo</span> <span>→</span>
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== THANH TRA TỪ NHANH NỔI PHÍA DƯỚI (WORD INSPECTOR) ==================== -->
+  <div
+    id="wordInspector"
+    class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-indigo-200 dark:border-indigo-800/80 rounded-2xl shadow-2xl shadow-slate-900/20 p-3.5 sm:p-4 transition-all duration-200 translate-y-32 opacity-0 pointer-events-none"
+    role="dialog"
+    aria-label="Chi tiết từ vựng"
+  >
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-start gap-3 min-w-0">
+        <!-- Nút nghe từ đang chọn -->
+        <button
+          id="btnSpeakSelectedWord"
+          type="button"
+          title="Nghe phát âm từ này"
+          class="w-11 h-11 rounded-xl bg-indigo-100 hover:bg-indigo-200 dark:bg-indigo-900/50 dark:hover:bg-indigo-800 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0 transition active:scale-95"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+        </button>
+
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-baseline gap-2">
+            <span id="inspWordKo" class="text-lg sm:text-xl font-kr font-bold text-slate-900 dark:text-white">
+              한국어
+            </span>
+            <span id="inspBaseKo" class="text-xs font-kr font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hidden">
+            </span>
+          </div>
+          <p id="inspMeaningVi" class="text-sm sm:text-base font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5">
+            tiếng Hàn
+          </p>
+          <p id="inspGrammarNote" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 hidden">
+          </p>
+        </div>
+      </div>
+
+      <button
+        id="btnCloseInspector"
+        type="button"
+        title="Đóng"
+        class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-300 shrink-0 transition"
+      >
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Thông báo Toast nhẹ nhàng (không dùng alert) -->
+  <div
+    id="toastBox"
+    class="fixed top-20 right-4 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-lg transition-all duration-300 opacity-0 -translate-y-3 pointer-events-none"
+  >
+    Thông báo
+  </div>
+
+  <!-- ==================== JAVASCRIPT: DỮ LIỆU 8 BÀI, TỪ ĐIỂN & TƯƠNG TÁC ==================== -->
+  <script>
+    /**
+     * 1. DỮ LIỆU 8 BÀI HỌC ĐẦY ĐỦ (TIẾNG HÀN + DỊCH TIẾNG VIỆT TỪNG CÂU)
+     * Được giữ nguyên nội dung tiếng Hàn chuẩn xác và phân đoạn dễ đọc.
+     */
+    const LESSONS = [
+      {
+        id: 1,
+        num: 'Bài 1',
+        icon: '👋',
+        titleKo: '자기소개',
+        titleVi: 'Giới thiệu bản thân',
+        paragraphs: [
+          [
+            { ko: '안녕하세요? 여러분, 반가워요!', vi: 'Xin chào các bạn! Rất vui được gặp mọi người!' },
+            { ko: '저는 Josesh이에요.', vi: 'Tôi là Josesh.' },
+            { ko: '저는 베트남 사람이에요.', vi: 'Tôi là người Việt Nam.' },
+            { ko: '저는 학생이에요.', vi: 'Tôi là học sinh / sinh viên.' },
+            { ko: '지금 한국어를 공부해요.', vi: 'Bây giờ tôi đang học tiếng Hàn.' }
+          ],
+          [
+            { ko: '저는 대학생이 아니에요.', vi: 'Tôi không phải là sinh viên đại học.' },
+            { ko: '대학원생도 아니에요.', vi: 'Cũng không phải là nghiên cứu sinh cao học.' },
+            { ko: '저는 한국어를 배우는 학생이에요.', vi: 'Tôi là học viên đang học tiếng Hàn.' }
+          ],
+          [
+            { ko: '제 친구를 소개할게요.', vi: 'Tôi sẽ giới thiệu bạn của tôi.' },
+            { ko: '제 친구는 한국 사람이에요.', vi: 'Bạn của tôi là người Hàn Quốc.' },
+            { ko: '제 친구는 선생님이에요.', vi: 'Bạn của tôi là giáo viên.' },
+            { ko: '제 친구는 의사가 아니에요.', vi: 'Bạn của tôi không phải là bác sĩ.' },
+            { ko: '기자도 아니에요.', vi: 'Cũng không phải là nhà báo.' }
+          ],
+          [
+            { ko: '그리고 제 다른 친구는 미국 사람이에요.', vi: 'Và một người bạn khác của tôi là người Mỹ.' },
+            { ko: '그 친구는 회사원이에요.', vi: 'Người bạn đó là nhân viên văn phòng.' },
+            { ko: '배우나 가수가 아니에요.', vi: 'Không phải là diễn viên hay ca sĩ.' },
+            { ko: '제 친구 중에는 여러 직업을 가진 사람들이 있어요.', vi: 'Trong số bạn bè tôi có những người làm nhiều nghề nghiệp khác nhau.' },
+            { ko: '의사, 프로그래머, 요리사, 운동선수도 있어요.', vi: 'Có bác sĩ, lập trình viên, đầu bếp và cả vận động viên nữa.' }
+          ],
+          [
+            { ko: '여러분은 어느 나라 사람이에요?', vi: 'Các bạn là người nước nào?' },
+            { ko: '중국 사람이에요? 일본 사람이에요?', vi: 'Là người Trung Quốc à? Hay người Nhật Bản?' },
+            { ko: '아니면 프랑스 사람, 러시아 사람, 브라질 사람이에요?', vi: 'Hoặc là người Pháp, người Nga, người Brazil?' },
+            { ko: '말레이시아 사람, 몽골 사람, 독일 사람, 그리스 사람도 있어요.', vi: 'Cũng có người Malaysia, người Mông Cổ, người Đức, người Hy Lạp.' },
+            { ko: '호주 사람, 태국 사람, 캐나다 사람, 아르헨티나 사람도 있어요.', vi: 'Cũng có người Úc, người Thái Lan, người Canada, người Argentina.' },
+            { ko: '여러분은 학생이에요? 선생님이에요? 아니면 회사원이에요?', vi: 'Các bạn là học sinh, giáo viên hay là nhân viên công ty?' }
+          ],
+          [
+            { ko: '저는 친구들과 자주 메일을 보내요.', vi: 'Tôi thường xuyên gửi email với bạn bè.' },
+            { ko: '제 메일 주소는 example@email.com이에요.', vi: 'Địa chỉ email của tôi là example@email.com.' },
+            { ko: '처음 만났을 때는 서로 웃으면서 인사해요.', vi: 'Khi lần đầu gặp nhau, mọi người cùng cười và chào hỏi nhau.' },
+            { ko: '한국에서는 처음 만나는 사람에게 허리를 굽히고 인사해요.', vi: 'Ở Hàn Quốc, khi lần đầu gặp ai đó thì cúi gập lưng xuống và chào.' },
+            { ko: '다른 사람을 부를 때는 이름 뒤에 씨를 붙여요.', vi: 'Khi gọi người khác, ta thêm từ "Ssi" (anh/chị/bạn) vào sau tên.' },
+            { ko: '예를 들어, 민수 씨, 유진 씨라고 해요.', vi: 'Ví dụ, gọi là Minsu-ssi, Yujin-ssi.' },
+            { ko: '하지만 제 이름 뒤에는 씨를 붙이지 않아요.', vi: 'Tuy nhiên, sau tên của bản thân tôi thì không gắn từ "Ssi".' },
+            { ko: '여러분, 만나서 반가워요. 앞으로 잘 부탁해요. 감사합니다!', vi: 'Các bạn ơi, rất vui được gặp mọi người. Sau này mong được giúp đỡ nhiều. Xin cảm ơn!' }
+          ]
+        ]
+      },
+      {
+        id: 2,
+        num: 'Bài 2',
+        icon: '🏫',
+        titleKo: '교실과 방 소개',
+        titleVi: 'Giới thiệu lớp học và căn phòng',
+        paragraphs: [
+          [
+            { ko: '안녕하세요? 여러분!', vi: 'Xin chào các bạn!' },
+            { ko: '오늘은 제가 공부하는 교실과 제가 생활하는 방을 소개하고 싶어요.', vi: 'Hôm nay tôi muốn giới thiệu lớp học nơi tôi học và căn phòng nơi tôi sinh sống.' }
+          ],
+          [
+            { ko: '먼저 여기는 우리 교실이에요.', vi: 'Trước tiên, đây là lớp học của chúng tôi.' },
+            { ko: '교실에는 큰 창문이 있어요.', vi: 'Trong lớp học có một cửa sổ lớn.' },
+            { ko: '창문 옆에는 책상과 의자가 있어요.', vi: 'Bên cạnh cửa sổ có bàn học và ghế.' },
+            { ko: '책상 위에는 컴퓨터가 있어요.', vi: 'Trên bàn học có máy tính.' },
+            { ko: '그리고 벽에는 시계가 있어요.', vi: 'Và trên tường có đồng hồ.' }
+          ],
+          [
+            { ko: '이거는 뭐예요? 이거는 컴퓨터예요.', vi: 'Cái này là gì? Cái này là máy tính.' },
+            { ko: '그거는 뭐예요? 그거는 시계예요.', vi: 'Cái đó là gì? Cái đó là đồng hồ.' },
+            { ko: '저거는 뭐예요? 저거는 창문이에요.', vi: 'Cái kia là gì? Cái kia là cửa sổ.' }
+          ],
+          [
+            { ko: '교실에서 공부할 때 저는 항상 가방을 가지고 와요.', vi: 'Khi học ở lớp, tôi luôn luôn mang theo cặp sách.' },
+            { ko: '이거는 제 가방이에요.', vi: 'Cái này là cặp của tôi.' },
+            { ko: '가방 안에는 여러 가지 물건이 있어요.', vi: 'Bên trong cặp có nhiều loại đồ vật.' },
+            { ko: '이거는 제 책이에요. 그거는 제 공책이에요.', vi: 'Cái này là sách của tôi. Cái đó là vở của tôi.' },
+            { ko: '그리고 이거는 연필이에요. 저거는 볼펜이에요.', vi: 'Và cái này là bút chì. Cái kia là bút bi.' },
+            { ko: '제 가방 안에는 지우개와 필통도 있어요. 이거는 제 필통이에요.', vi: 'Trong cặp tôi cũng có cục tẩy và hộp bút. Cái này là hộp bút của tôi.' },
+            { ko: '그리고 제 휴대폰도 가방 안에 있어요.', vi: 'Và điện thoại di động của tôi cũng ở trong cặp.' },
+            { ko: '제 휴대폰은 책상 위에 없어요. 가방 안에 있어요.', vi: 'Điện thoại của tôi không có trên bàn. Nó ở trong cặp.' }
+          ],
+          [
+            { ko: '이 공책은 누구의 공책이에요? 제 공책이에요.', vi: 'Quyển vở này là vở của ai? Là vở của tôi.' },
+            { ko: '이 연필도 제 연필이에요.', vi: 'Cây bút chì này cũng là bút chì của tôi.' },
+            { ko: '그런데 이 지우개는 제 지우개가 아니에요. 크리스 씨의 지우개예요.', vi: 'Thế nhưng cục tẩy này không phải của tôi. Là cục tẩy của bạn Chris.' }
+          ],
+          [
+            { ko: '이제 제가 생활하는 집과 방을 소개할게요.', vi: 'Bây giờ tôi sẽ giới thiệu ngôi nhà và căn phòng tôi đang sống.' },
+            { ko: '여기는 우리 집이에요. 이 방은 제 방이에요.', vi: 'Đây là nhà của chúng tôi. Căn phòng này là phòng của tôi.' },
+            { ko: '제 방에는 침대가 있어요.', vi: 'Trong phòng tôi có giường ngủ.' },
+            { ko: '침대 옆에는 책상과 의자가 있어요.', vi: 'Bên cạnh giường có bàn học và ghế.' },
+            { ko: '책상 위에는 노트북이 있어요.', vi: 'Trên bàn có máy tính xách tay (laptop).' },
+            { ko: '그리고 방에는 텔레비전도 있어요.', vi: 'Và trong phòng cũng có ti vi.' },
+            { ko: '텔레비전 옆에는 소파가 있어요.', vi: 'Bên cạnh ti vi có ghế sofa.' },
+            { ko: '벽에는 큰 거울이 있어요. 하지만 제 방에는 옷걸이가 없어요.', vi: 'Trên tường có chiếc gương lớn. Tuy nhiên phòng tôi không có móc treo quần áo.' },
+            { ko: '제 방에는 에어컨이 있어요. 그래서 여름에도 시원해요.', vi: 'Phòng tôi có máy điều hòa. Vì vậy mùa hè cũng rất mát mẻ.' },
+            { ko: '그리고 집에는 냉장고와 세탁기도 있어요.', vi: 'Và trong nhà cũng có tủ lạnh và máy giặt.' },
+            { ko: '저기는 부엌이에요. 부엌에는 냉장고가 있어요. 냉장고 안에는 음식이 있어요.', vi: 'Đằng kia là nhà bếp. Trong bếp có tủ lạnh. Trong tủ lạnh có đồ ăn.' },
+            { ko: '여기는 화장실이에요. 화장실에는 거울이 있어요.', vi: 'Đây là nhà vệ sinh. Trong nhà vệ sinh có gương.' }
+          ],
+          [
+            { ko: '우리 집에는 와이파이도 있어요.', vi: 'Nhà tôi cũng có Wi-Fi.' },
+            { ko: '저는 매일 와이파이를 사용해요. 그런데 가끔 와이파이가 잘 안 돼요.', vi: 'Tôi sử dụng Wi-Fi mỗi ngày. Thế nhưng thỉnh thoảng Wi-Fi không hoạt động tốt.' },
+            { ko: '카페에 가면 와이파이 아이디가 뭐예요? 와이파이 비밀번호가 뭐예요? 이렇게 물어봐요.', vi: 'Khi đi quán cà phê, tôi hỏi thế này: "Tên Wi-Fi là gì? Mật khẩu Wi-Fi là gì?"' },
+            { ko: '한국에서는 카페나 공공장소에서 와이파이를 사용할 수 있어요. 정말 편리해요.', vi: 'Ở Hàn Quốc, bạn có thể dùng Wi-Fi ở quán cà phê hay nơi công cộng. Thật sự rất tiện lợi.' },
+            { ko: '여러분의 교실에는 무엇이 있어요? 여러분의 방에는 무엇이 있어요?', vi: 'Trong lớp học của các bạn có những gì? Trong phòng của các bạn có những gì?' },
+            { ko: '제 방에는 여러 가지 물건이 있어요. 여러분도 자기 방과 물건을 소개해 보세요.', vi: 'Phòng tôi có nhiều đồ vật lắm. Các bạn cũng hãy thử giới thiệu phòng và đồ đạc của mình xem nhé.' },
+            { ko: '제 이야기를 들어 주셔서 감사합니다!', vi: 'Cảm ơn các bạn đã lắng nghe câu chuyện của tôi!' }
+          ]
+        ]
+      },
+      {
+        id: 3,
+        num: 'Bài 3',
+        icon: '🛍️',
+        titleKo: '가게에서 물건을 사요',
+        titleVi: 'Tôi mua đồ ở cửa hàng',
+        paragraphs: [
+          [
+            { ko: '안녕하세요? 오늘은 가게에 가요.', vi: 'Xin chào! Hôm nay tôi đi đến cửa hàng.' },
+            { ko: '우리 집 앞에 편의점이 있어요.', vi: 'Phía trước nhà tôi có cửa hàng tiện lợi.' },
+            { ko: '그리고 집 옆에 작은 가게가 있어요.', vi: 'Và bên cạnh nhà có một cửa hàng nhỏ.' },
+            { ko: '편의점 뒤에는 과일 가게가 있고, 과일 가게 옆에는 카페가 있어요.', vi: 'Đằng sau cửa hàng tiện lợi có tiệm trái cây, và bên cạnh tiệm trái cây có quán cà phê.' },
+            { ko: '학교 앞에는 학교 문구점도 있어요.', vi: 'Trước cổng trường cũng có tiệm văn phòng phẩm của trường.' }
+          ],
+          [
+            { ko: '저는 오늘 친구와 함께 가게에 가요.', vi: 'Hôm nay tôi cùng với bạn đi đến cửa hàng.' },
+            { ko: '먼저 빵 가게에 가요. 가게에 여러 가지 음식이 있어요.', vi: 'Trước tiên tôi vào tiệm bánh mì. Ở tiệm có rất nhiều loại đồ ăn.' },
+            { ko: '빵하고 샌드위치가 있어요. 케이크하고 초콜릿 케이크도 있어요.', vi: 'Có bánh mì và bánh sandwich. Cũng có bánh kem và bánh kem sô-cô-la.' },
+            { ko: '딸기 빙수, 녹차 아이스크림, 초콜릿 빵도 있어요.', vi: 'Cũng có đá bào dâu tây, kem trà xanh và bánh mì sô-cô-la.' },
+            { ko: '햄샌드위치하고 과일 샌드위치도 있어요.', vi: 'Cũng có bánh sandwich thịt nguội và sandwich trái cây.' }
+          ],
+          [
+            { ko: '저는 직원에게 물어봐요.', vi: 'Tôi hỏi nhân viên.' },
+            { ko: '“안녕하세요? 어서 오세요라고 하셨죠? 여기 빵이 있어요?”', vi: '“Xin chào? Bạn vừa nói xin mời vào đúng không? Ở đây có bánh mì không?”' },
+            { ko: '직원이 대답해요. “네, 있어요. 어떤 빵을 드릴까요?”', vi: 'Nhân viên trả lời: “Vâng, có ạ. Tôi lấy cho bạn loại bánh nào ạ?”' },
+            { ko: '저는 말해요. “이 빵 하나 주세요. 그리고 샌드위치 둘 주세요.”', vi: 'Tôi nói: “Cho tôi một cái bánh mì này. Và cho tôi hai cái sandwich nữa.”' }
+          ],
+          [
+            { ko: '그다음에 음료수를 사요.', vi: 'Tiếp theo đó tôi mua nước uống.' },
+            { ko: '가게에 물, 차, 우유, 주스, 커피가 있어요.', vi: 'Ở cửa hàng có nước lọc, trà, sữa, nước ép, cà phê.' },
+            { ko: '오렌지 주스하고 딸기 주스가 있어요. 딸기우유하고 초코우유도 있어요.', vi: 'Có nước cam và nước ép dâu. Cũng có sữa dâu và sữa sô-cô-la.' },
+            { ko: '저는 오렌지 주스 하나하고 우유 하나를 사요.', vi: 'Tôi mua một nước cam và một hộp sữa.' },
+            { ko: '“저기요! 오렌지 주스 주세요. 그리고 초코우유도 주세요.”', vi: '“Xin lỗi cho hỏi! Cho tôi nước cam. Và cho tôi cả sữa sô-cô-la nữa.”' },
+            { ko: '“네, 여기 있어요.”', vi: '“Vâng, của bạn đây ạ.”' }
+          ],
+          [
+            { ko: '과일 가게에도 가요. 과일 가게에 여러 가지 과일이 있어요.', vi: 'Tôi cũng đi tiệm trái cây. Ở tiệm trái cây có nhiều loại hoa quả.' },
+            { ko: '사과, 딸기, 수박, 바나나, 오렌지, 키위, 망고가 있어요.', vi: 'Có táo, dâu tây, dưa hấu, chuối, cam, kiwi, xoài.' },
+            { ko: '저는 사과 하나하고 바나나 둘을 사요. 그리고 딸기 셋도 사요.', vi: 'Tôi mua một quả táo và hai quả chuối. Và mua thêm ba quả dâu tây nữa.' }
+          ],
+          [
+            { ko: '이제 주변 장소를 소개할게요.', vi: 'Bây giờ tôi sẽ giới thiệu những địa điểm xung quanh.' },
+            { ko: '여기는 우리 집이에요. 우리 집 앞에 편의점이 있어요.', vi: 'Đây là nhà tôi. Trước nhà tôi có cửa hàng tiện lợi.' },
+            { ko: '편의점 뒤에는 작은 카페가 있어요. 카페 옆에는 과일 가게가 있어요.', vi: 'Sau cửa hàng tiện lợi có quán cà phê nhỏ. Cạnh quán cà phê có tiệm trái cây.' },
+            { ko: '학교 앞에는 문구점이 있어요. 문구점 안에 책하고 공책이 있어요.', vi: 'Trước trường có tiệm văn phòng phẩm. Bên trong có sách và vở.' },
+            { ko: '문구점 밖에는 작은 의자가 있어요.', vi: 'Bên ngoài tiệm văn phòng phẩm có chiếc ghế nhỏ.' },
+            { ko: '우리 집 안에는 책상이 있어요. 책상 위에 제 안경이 있어요.', vi: 'Trong nhà tôi có bàn học. Trên bàn học có kính mắt của tôi.' },
+            { ko: '책상 아래에는 가방이 있어요. 책상 밑에도 작은 상자가 있어요.', vi: 'Dưới bàn có cặp sách. Dưới gầm bàn cũng có một cái hộp nhỏ.' },
+            { ko: '우리 집 뒤에는 공원이 있어요. 집 밖에는 자전거가 있어요.', vi: 'Sau nhà tôi có công viên. Bên ngoài nhà có chiếc xe đạp.' }
+          ],
+          [
+            { ko: '친구가 물어봐요. “교실에 네 안경이 있어?”', vi: 'Bạn tôi hỏi: “Ở lớp học có kính mắt của cậu không?”' },
+            { ko: '저는 대답해요. “네, 교실 책상 위에 안경이 하나 있어요.”', vi: 'Tôi trả lời: “Ừ, trên bàn trong lớp có một chiếc kính.”' },
+            { ko: '친구가 다시 물어봐요. “여기에 편의점이 있어?”', vi: 'Bạn tôi lại hỏi: “Ở đây có cửa hàng tiện lợi không?”' },
+            { ko: '저는 말해요. “네, 거기에 편의점이 있어요. 그리고 저기에 과일 가게도 있어요.”', vi: 'Tôi nói: “Có, ở đó có cửa hàng tiện lợi. Và ở đằng kia cũng có tiệm trái cây nữa.”' },
+            { ko: '한국의 편의점은 정말 편리해요. 편의점은 보통 24시간 문을 열어요.', vi: 'Cửa hàng tiện lợi ở Hàn Quốc thật sự rất tiện. Cửa hàng tiện lợi thường mở cửa 24 tiếng.' },
+            { ko: '편의점에서 도시락, 삼각김밥, 우산, 볼펜, 쓰레기봉투, 교통카드도 살 수 있어요.', vi: 'Ở cửa hàng tiện lợi có thể mua cả cơm hộp, cơm nắm tam giác, ô (dù), bút bi, túi đựng rác và thẻ giao thông.' },
+            { ko: '오늘은 가게에서 맛있는 음식과 음료수를 샀어요.', vi: 'Hôm nay tôi đã mua đồ ăn ngon và nước uống ở cửa hàng.' },
+            { ko: '친구와 함께 쇼핑해서 정말 즐거웠어요. 감사합니다!', vi: 'Cùng bạn đi mua sắm nên tôi thật sự rất vui. Xin cảm ơn!' }
+          ]
+        ]
+      },
+      {
+        id: 4,
+        num: 'Bài 4',
+        icon: '☀️',
+        titleKo: '일상생활',
+        titleVi: 'Một ngày sinh hoạt của tôi',
+        paragraphs: [
+          [
+            { ko: '저는 베트남 사람이에요.', vi: 'Tôi là người Việt Nam.' },
+            { ko: '저는 매일 아침 일찍 일어나요.', vi: 'Mỗi ngày tôi thức dậy sớm vào buổi sáng.' },
+            { ko: '아침에 밥을 먹어요. 그리고 물을 마셔요.', vi: 'Buổi sáng tôi ăn cơm. Và uống nước.' },
+            { ko: '아침을 먹은 후에 학교에 가요.', vi: 'Sau khi ăn sáng, tôi đi đến trường.' },
+            { ko: '학교에서 한국어를 공부해요.', vi: 'Ở trường tôi học tiếng Hàn.' },
+            { ko: '선생님에게 한국어를 배워요. 그리고 책을 읽어요.', vi: 'Tôi học tiếng Hàn từ thầy/cô giáo. Và đọc sách.' },
+            { ko: '지금 저는 한국어를 열심히 공부해요.', vi: 'Hiện tại tôi đang chăm chỉ học tiếng Hàn.' }
+          ],
+          [
+            { ko: '점심에는 친구하고 같이 식당에 가요.', vi: 'Buổi trưa tôi cùng với bạn đi đến nhà hàng / quán ăn.' },
+            { ko: '식당에서 밥을 먹어요.', vi: 'Tôi ăn cơm ở nhà hàng.' },
+            { ko: '친구는 커피를 마셔요. 저는 주스를 마셔요.', vi: 'Bạn tôi uống cà phê. Tôi uống nước ép trái cây.' },
+            { ko: '점심을 먹고 친구하고 이야기해요. 가끔 친구에게 전화해요.', vi: 'Ăn trưa xong tôi trò chuyện với bạn. Thỉnh thoảng tôi gọi điện thoại cho bạn.' }
+          ],
+          [
+            { ko: '오후에는 도서관에 가요.', vi: 'Buổi chiều tôi đi đến thư viện.' },
+            { ko: '도서관에서 책을 읽어요. 그리고 숙제해요.', vi: 'Ở thư viện tôi đọc sách. Và làm bài tập về nhà.' },
+            { ko: '저는 운동을 좋아해서 가끔 스포츠 센터에서 운동해요.', vi: 'Vì thích thể thao nên thỉnh thoảng tôi tập thể dục ở trung tâm thể thao.' },
+            { ko: '운동을 한 후에 집에 와요.', vi: 'Sau khi tập thể dục tôi trở về nhà.' }
+          ],
+          [
+            { ko: '오늘은 친구하고 명동에 가요.', vi: 'Hôm nay tôi cùng bạn đi đến Myeongdong.' },
+            { ko: '명동에는 식당과 영화관이 많이 있어요.', vi: 'Ở Myeongdong có rất nhiều nhà hàng và rạp chiếu phim.' },
+            { ko: '우리는 식당에서 한국 음식을 먹어요. 그리고 영화관에서 영화를 봐요.', vi: 'Chúng tôi ăn món ăn Hàn Quốc ở nhà hàng. Và xem phim ở rạp chiếu phim.' },
+            { ko: '저는 영화를 좋아해요.', vi: 'Tôi thích xem phim.' }
+          ],
+          [
+            { ko: '다른 날에는 강남에 가요. 강남에서 쇼핑해요.', vi: 'Vào ngày khác tôi đi đến Gangnam. Tôi mua sắm ở Gangnam.' },
+            { ko: '저는 옷하고 가방을 사요.', vi: 'Tôi mua quần áo và túi xách.' },
+            { ko: '가끔 백화점에도 가요. 그리고 서점에서 책을 사요.', vi: 'Thỉnh thoảng tôi cũng đi trung tâm thương mại. Và mua sách ở hiệu sách.' },
+            { ko: '저는 혼자 쇼핑하는 것도 좋아하고 친구하고 같이 쇼핑하는 것도 좋아해요.', vi: 'Tôi vừa thích đi mua sắm một mình, vừa thích đi mua sắm cùng với bạn bè.' }
+          ],
+          [
+            { ko: '저녁에는 집에 와요. 집에서 저녁 밥을 먹어요.', vi: 'Buổi tối tôi về nhà. Tôi ăn cơm tối ở nhà.' },
+            { ko: '그리고 텔레비전을 봐요. 가끔 음악을 들어요.', vi: 'Và xem ti vi. Thỉnh thoảng tôi nghe nhạc.' },
+            { ko: '시간이 있으면 요리해요. 밤에는 한국어 숙제를 해요.', vi: 'Nếu có thời gian tôi nấu ăn. Ban đêm tôi làm bài tập tiếng Hàn.' },
+            { ko: '피곤하면 일찍 자요.', vi: 'Nếu mệt thì tôi đi ngủ sớm.' },
+            { ko: '저는 매일 바쁘지만 즐거워요. 앞으로도 한국어를 열심히 공부해요!', vi: 'Mỗi ngày tôi tuy bận rộn nhưng rất vui. Sau này tôi cũng sẽ chăm chỉ học tiếng Hàn!' }
+          ]
+        ]
+      },
+      {
+        id: 5,
+        num: 'Bài 5',
+        icon: '🍲',
+        titleKo: '식당',
+        titleVi: 'Đi ăn ở nhà hàng và mua đồ ăn',
+        paragraphs: [
+          [
+            { ko: '저는 친구하고 식당에 자주 가요.', vi: 'Tôi thường đi ăn nhà hàng cùng với bạn.' },
+            { ko: '오늘은 친구하고 학교 옆에 있는 하나 식당에 가요.', vi: 'Hôm nay tôi cùng bạn đến nhà hàng Hana nằm bên cạnh trường học.' },
+            { ko: '이 식당은 아주 깨끗해요. 그리고 직원들도 아주 친절해요.', vi: 'Nhà hàng này rất sạch sẽ. Và các nhân viên cũng rất thân thiện.' },
+            { ko: '식당 메뉴를 봐요.', vi: 'Tôi xem thực đơn của nhà hàng.' },
+            { ko: '여기에는 비빔밥, 불고기, 삼겹살, 갈비탕, 김치찌개가 있어요.', vi: 'Ở đây có cơm trộn Bibimbap, thịt bò nướng Bulgogi, thịt ba chỉ nướng, canh sườn bò và canh kim chi.' },
+            { ko: '그리고 김치, 떡볶이, 김밥, 치즈김밥, 냉면, 라면, 우동도 있어요.', vi: 'Và cũng có kim chi, bánh gạo cay Tteokbokki, cơm cuộn Kimbap, cơm cuộn phô mai, mì lạnh, mì gói và mì Udon.' }
+          ],
+          [
+            { ko: '저는 한국 음식을 좋아해요.', vi: 'Tôi thích đồ ăn Hàn Quốc.' },
+            { ko: '특히 비빔밥하고 불고기가 맛있어요.', vi: 'Đặc biệt cơm trộn và thịt bò nướng rất ngon.' },
+            { ko: '하지만 김치찌개는 아주 맵고, 저는 매운 음식을 많이 안 먹어요.', vi: 'Tuy nhiên canh kim chi rất cay, còn tôi không ăn nhiều đồ cay.' },
+            { ko: '친구는 삼겹살하고 냉면을 좋아해요. 우리는 음식을 같이 먹어요.', vi: 'Bạn tôi thích thịt ba chỉ nướng và mì lạnh. Chúng tôi ăn cùng nhau.' }
+          ],
+          [
+            { ko: '오늘은 비빔밥 한 그릇하고 불고기 한 그릇을 주문해요.', vi: 'Hôm nay tôi gọi một bát cơm trộn và một phần thịt bò nướng.' },
+            { ko: '그리고 김치도 먹어요. 음식이 정말 맛있어요.', vi: 'Và tôi cũng ăn kim chi nữa. Món ăn thật sự rất ngon.' },
+            { ko: '그런데 음식이 조금 비싸요.', vi: 'Thế nhưng đồ ăn hơi đắt một chút.' },
+            { ko: '그래도 식당이 깨끗하고 직원이 친절해서 좋아요.', vi: 'Dù vậy nhà hàng sạch sẽ và nhân viên thân thiện nên tôi rất thích.' },
+            { ko: '음식이 맛없지 않아요.', vi: 'Đồ ăn không hề dở đâu.' }
+          ],
+          [
+            { ko: '식사를 하고 음료수를 사요.', vi: 'Dùng bữa xong tôi mua đồ uống.' },
+            { ko: '메뉴에는 콜라, 사이다, 커피, 오렌지 주스, 키위 주스, 아이스크림이 있어요.', vi: 'Trên thực đơn có coca, nước chanh có ga (cider), cà phê, nước cam, nước ép kiwi và kem.' },
+            { ko: '저는 커피를 안 마셔요. 그래서 오렌지 주스를 주문해요.', vi: 'Tôi không uống cà phê. Vì vậy tôi gọi nước cam.' },
+            { ko: '친구는 콜라를 마셔요.', vi: 'Bạn tôi uống coca.' },
+            { ko: '주스 세 병에 오천 원이에요. 콜라 한 병은 이천 원이에요.', vi: 'Ba chai nước ép giá 5.000 won. Một chai coca giá 2.000 won.' },
+            { ko: '커피 한 잔은 삼천 원이에요. 아이스크림은 한 개에 이천오백 원이에요.', vi: 'Một ly cà phê giá 3.000 won. Kem thì một cái giá 2.500 won.' }
+          ],
+          [
+            { ko: '그런데 피자 가게도 있어요.', vi: 'Thế nhưng cũng có cả tiệm pizza nữa.' },
+            { ko: '거기에는 피자, 햄버거, 스파게티, 핫도그가 있어요.', vi: 'Ở đó có pizza, hamburger, mì Ý spaghetti và hotdog.' },
+            { ko: '저는 피자 한 판을 좋아해요. 피자도 맛있고 스파게티도 맛있어요.', vi: 'Tôi thích ăn cả một chiếc pizza. Pizza cũng ngon mà mì Ý cũng ngon.' },
+            { ko: '하지만 햄버거는 조금 비싸요.', vi: 'Tuy nhiên hamburger thì hơi đắt.' }
+          ],
+          [
+            { ko: '친구가 물어봐요. “이거는 얼마예요?”', vi: 'Bạn tôi hỏi: “Cái này bao nhiêu tiền?”' },
+            { ko: '저는 대답해요. “이거는 오천 원이에요.”', vi: 'Tôi trả lời: “Cái này là 5.000 won.”' },
+            { ko: '그리고 친구가 다시 물어봐요. “모두 얼마예요?”', vi: 'Và bạn tôi lại hỏi: “Tất cả hết bao nhiêu tiền?”' },
+            { ko: '저는 대답해요. “모두 만 오천 원이에요.”', vi: 'Tôi trả lời: “Tất cả là 15.000 won.”' },
+            { ko: '오늘은 맛있는 음식을 많이 먹었어요. 저는 이 식당에 자주 오고 싶어요!', vi: 'Hôm nay tôi đã ăn rất nhiều món ngon. Tôi muốn thường xuyên đến nhà hàng này!' }
+          ]
+        ]
+      },
+      {
+        id: 6,
+        num: 'Bài 6',
+        icon: '📅',
+        titleKo: '날짜와 요일',
+        titleVi: 'Lịch trình và kế hoạch của tôi',
+        paragraphs: [
+          [
+            { ko: '저는 매일 한국어를 공부해요.', vi: 'Tôi học tiếng Hàn mỗi ngày.' },
+            { ko: '오늘은 월요일이에요. 내일은 화요일이고, 모레는 수요일이에요.', vi: 'Hôm nay là thứ Hai. Ngày mai là thứ Ba, và ngày kia là thứ Tư.' },
+            { ko: '그다음은 목요일, 금요일, 토요일, 일요일이에요.', vi: 'Tiếp theo đó là thứ Năm, thứ Sáu, thứ Bảy và Chủ Nhật.' }
+          ],
+          [
+            { ko: '저는 평일에 학교에 가요. 학교에서 한국어를 공부하고 친구들을 만나요.', vi: 'Vào ngày thường tôi đi học ở trường. Ở trường tôi học tiếng Hàn và gặp bạn bè.' },
+            { ko: '월요일에는 한국어를 공부해요. 화요일에는 도서관에서 책을 읽어요.', vi: 'Thứ Hai tôi học tiếng Hàn. Thứ Ba tôi đọc sách ở thư viện.' },
+            { ko: '수요일에는 친구하고 식당에서 밥을 먹어요.', vi: 'Thứ Tư tôi ăn cơm cùng bạn ở nhà hàng.' },
+            { ko: '목요일에는 집에서 청소하고 빨래해요. 금요일에는 친구하고 쇼핑해요.', vi: 'Thứ Năm tôi dọn dẹp và giặt giũ ở nhà. Thứ Sáu tôi đi mua sắm cùng bạn.' }
+          ],
+          [
+            { ko: '주말에는 시간이 있어요. 토요일에는 집에서 쉬어요. 그리고 공원에서 산책해요.', vi: 'Cuối tuần tôi có thời gian. Thứ Bảy tôi nghỉ ngơi ở nhà. Và đi dạo ở công viên.' },
+            { ko: '가끔 친구하고 노래방에 가서 노래해요.', vi: 'Thỉnh thoảng tôi cùng bạn đi quán karaoke và hát.' },
+            { ko: '일요일에는 등산해요. 산에서 경치를 구경하고 사진을 찍어요.', vi: 'Chủ Nhật tôi đi leo núi. Trên núi tôi ngắm phong cảnh và chụp ảnh.' }
+          ],
+          [
+            { ko: '이번 주 토요일에 친구를 만날 거예요.', vi: 'Thứ Bảy tuần này tôi sẽ gặp bạn.' },
+            { ko: '친구하고 같이 쇼핑할 거예요. 그리고 맛있는 음식을 먹을 거예요.', vi: 'Tôi sẽ cùng bạn đi mua sắm. Và sẽ ăn những món ăn ngon.' },
+            { ko: '일요일에는 집에서 쉴 거예요.', vi: 'Chủ Nhật tôi sẽ nghỉ ngơi ở nhà.' },
+            { ko: '그런데 다음 주에 특별한 약속이 있어요.', vi: 'Thế nhưng tuần sau tôi có một cuộc hẹn đặc biệt.' },
+            { ko: '10월 10일에 친구들하고 하나 식당에서 밥을 먹을 거예요.', vi: 'Vào ngày 10 tháng 10, tôi sẽ ăn cơm cùng các bạn ở nhà hàng Hana.' },
+            { ko: '에릭 씨하고 안나 씨하고 다니엘 씨도 만날 거예요. 친구들이 모두 올 거예요.', vi: 'Tôi sẽ gặp cả Eric, Anna và Daniel nữa. Tất cả các bạn đều sẽ đến.' }
+          ],
+          [
+            { ko: '다음 주에는 친구하고 제주도에도 갈 거예요.', vi: 'Tuần sau tôi cũng sẽ đi đảo Jeju cùng bạn.' },
+            { ko: '제주도에서 등산할 거예요. 바다에도 갈 거예요.', vi: 'Ở đảo Jeju tôi sẽ leo núi. Tôi cũng sẽ đi biển nữa.' },
+            { ko: '그리고 아름다운 풍경을 구경하고 사진을 많이 찍을 거예요.', vi: 'Và tôi sẽ ngắm phong cảnh tuyệt đẹp rồi chụp thật nhiều ảnh.' },
+            { ko: '시간이 있으면 쇼핑도 하고 맛있는 음식도 먹을 거예요.', vi: 'Nếu có thời gian tôi sẽ vừa mua sắm vừa ăn đồ ăn ngon.' },
+            { ko: '저는 다음 주에만 아르바이트를 안 해요. 그래서 친구하고 여행할 거예요. 정말 기대돼요!', vi: 'Chỉ riêng tuần sau tôi không đi làm thêm. Vì vậy tôi sẽ đi du lịch cùng bạn. Thật sự rất mong chờ!' }
+          ],
+          [
+            { ko: '그리고 한국에는 문화가 있는 날이 있어요. 매달 마지막 주 수요일이에요.', vi: 'Và ở Hàn Quốc có "Ngày có văn hóa". Đó là ngày thứ Tư của tuần cuối cùng mỗi tháng.' },
+            { ko: '이 날에는 영화관에서 영화를 보거나 공연을 볼 때 할인 혜택을 받을 수 있어요.', vi: 'Vào ngày này, khi xem phim ở rạp hoặc xem biểu diễn, bạn có thể nhận ưu đãi giảm giá.' },
+            { ko: '그래서 저도 문화가 있는 날에 영화를 볼 거예요.', vi: 'Vì vậy tôi cũng sẽ đi xem phim vào Ngày có văn hóa.' },
+            { ko: '저는 매일 바쁘지만 즐거워요. 앞으로도 친구들과 좋은 시간을 보낼 거예요!', vi: 'Mỗi ngày tôi tuy bận rộn nhưng rất vui. Sau này tôi cũng sẽ có khoảng thời gian tuyệt vời cùng bạn bè!' }
+          ]
+        ]
+      },
+      {
+        id: 7,
+        num: 'Bài 7',
+        icon: '⏰',
+        titleKo: '시간 (나의 일상생활과 지난 주말 이야기)',
+        titleVi: 'Thời gian – Sinh hoạt hằng ngày & Chuyện cuối tuần trước',
+        paragraphs: [
+          [
+            { ko: '안녕하세요. 오늘은 저의 일상생활과 지난 주말에 한 일에 대해 이야기하겠습니다.', vi: 'Xin chào. Hôm nay tôi sẽ kể về sinh hoạt hằng ngày của tôi và những việc đã làm vào cuối tuần trước.' },
+            { ko: '저는 보통 아침 7시에 일어나요.', vi: 'Tôi thường thức dậy lúc 7 giờ sáng.' },
+            { ko: '먼저 화장실에 가서 세수하고 이를 닦아요. 그리고 샤워하고 옷을 입어요.', vi: 'Trước tiên tôi vào nhà vệ sinh rửa mặt và đánh răng. Rồi tắm vòi sen và mặc quần áo.' },
+            { ko: '아침에는 시간이 없어서 화장을 조금만 해요.', vi: 'Buổi sáng vì không có thời gian nên tôi chỉ trang điểm một chút thôi.' },
+            { ko: '저는 아침을 빨리 먹고 학교에 가요.', vi: 'Tôi ăn sáng nhanh rồi đi đến trường.' }
+          ],
+          [
+            { ko: '보통 오전 8시 30분부터 오후 12시까지 공부해요.', vi: 'Tôi thường học từ 8 giờ 30 phút sáng đến 12 giờ trưa.' },
+            { ko: '수업이 끝나면 친구하고 점심을 먹어요. 점심을 먹고 친구하고 조금 이야기해요.', vi: 'Học xong tôi ăn trưa cùng bạn. Ăn trưa xong tôi trò chuyện một chút với bạn.' },
+            { ko: '그리고 오후에는 도서관에서 공부해요.', vi: 'Và buổi chiều tôi học bài ở thư viện.' },
+            { ko: '저는 공부할 때 너무 빨리 하지 않고 천천히 해요. 하지만 시간이 없으면 조금 빨리 해요.', vi: 'Khi học tôi không làm quá vội mà học từ tốn. Nhưng nếu không có thời gian thì tôi làm nhanh hơn một chút.' }
+          ],
+          [
+            { ko: '요즘 저는 요리를 배우고 있어요.', vi: 'Dạo này tôi đang học nấu ăn.' },
+            { ko: '내일은 오후 4시부터 5시까지 요리를 배울 거예요.', vi: 'Ngày mai tôi sẽ học nấu ăn từ 4 giờ đến 5 giờ chiều.' },
+            { ko: '수업이 끝나고 집에 와서 저녁을 요리해요. 저녁을 먹고 책을 조금 읽어요.', vi: 'Tan học tôi về nhà nấu bữa tối. Ăn tối xong tôi đọc sách một chút.' },
+            { ko: '보통 밤 11시쯤 자요. 너무 늦게 자지 않으려고 해요.', vi: 'Tôi thường đi ngủ vào khoảng 11 giờ đêm. Tôi cố gắng không thức quá khuya.' },
+            { ko: '일찍 자고 일찍 일어나는 것이 좋아요.', vi: 'Ngủ sớm và dậy sớm rất tốt.' }
+          ],
+          [
+            { ko: '그리고 지난주 주말에 한 일도 이야기하겠습니다.', vi: 'Và tôi cũng sẽ kể về những việc đã làm vào cuối tuần trước.' },
+            { ko: '지난주 토요일에는 아침 8시에 일어났어요.', vi: 'Thứ Bảy tuần trước tôi đã dậy lúc 8 giờ sáng.' },
+            { ko: '먼저 세수하고 이를 닦았어요. 그리고 샤워하고 옷을 입었어요.', vi: 'Trước tiên tôi đã rửa mặt và đánh răng. Rồi tắm và mặc quần áo.' },
+            { ko: '아침을 먹고 친구를 만났어요. 우리는 한강공원 근처에서 만났어요.', vi: 'Ăn sáng xong tôi đã gặp bạn. Chúng tôi đã gặp nhau ở gần công viên sông Hàn.' }
+          ],
+          [
+            { ko: '날씨가 좋아서 친구하고 한강공원에 갔어요.', vi: 'Vì thời tiết đẹp nên tôi đã đi công viên sông Hàn cùng bạn.' },
+            { ko: '공원에서 천천히 걸었어요. 그리고 사진을 많이 찍었어요.', vi: 'Tôi đã đi dạo thong thả trong công viên. Và đã chụp rất nhiều ảnh.' },
+            { ko: '점심을 먹고 농구했어요.', vi: 'Ăn trưa xong tôi đã chơi bóng rổ.' },
+            { ko: '친구는 농구를 좋아하지만 저는 축구를 더 좋아해요.', vi: 'Bạn tôi thích bóng rổ nhưng tôi thích bóng đá hơn.' },
+            { ko: '저는 가끔 수영하고, 친구하고 테니스도 쳐요. 요즘은 시간이 있으면 운동을 많이 해요.', vi: 'Thỉnh thoảng tôi đi bơi và cũng đánh tennis với bạn. Dạo này cứ có thời gian là tôi tập thể thao nhiều.' },
+            { ko: '오후에는 친구하고 이야기하고 저녁을 먹었어요. 우리는 조금 늦게 집에 왔어요. 밤 10시쯤 집에 도착했어요.', vi: 'Buổi chiều tôi trò chuyện cùng bạn và ăn tối. Chúng tôi về nhà hơi muộn một chút. Khoảng 10 giờ đêm tôi đã về tới nhà.' }
+          ],
+          [
+            { ko: '지난주 일요일에는 친구하고 경복궁에 갔어요.', vi: 'Chủ Nhật tuần trước tôi đã đi cung Gyeongbokgung cùng bạn.' },
+            { ko: '먼저 한복 가게에서 한복을 빌렸어요. 그리고 한복을 입고 경복궁을 구경했어요.', vi: 'Đầu tiên tôi đã thuê Hanbok ở tiệm cho thuê Hanbok. Rồi mặc Hanbok đi tham quan cung Gyeongbokgung.' },
+            { ko: '경복궁을 구경하고 인사동에도 갔어요.', vi: 'Tham quan cung Gyeongbokgung xong tôi cũng đi đến phố Insadong.' },
+            { ko: '인사동에서 사진을 많이 찍고 맛있는 음식도 먹었어요. 정말 재미있었어요.', vi: 'Ở Insadong tôi đã chụp nhiều ảnh và ăn cả đồ ăn ngon nữa. Thật sự rất thú vị.' }
+          ],
+          [
+            { ko: '저는 다음 주말에 친구하고 캠핑을 할 거예요.', vi: 'Cuối tuần sau tôi sẽ đi cắm trại cùng bạn.' },
+            { ko: '캠핑장에서 바비큐 파티도 하고 한강도 보고 싶어요.', vi: 'Ở khu cắm trại tôi muốn vừa mở tiệc BBQ vừa ngắm sông Hàn.' },
+            { ko: '시간이 있으면 물놀이도 할 거예요. 저는 여행하고 캠핑하는 것을 좋아해요.', vi: 'Nếu có thời gian tôi cũng sẽ chơi trò chơi dưới nước. Tôi thích đi du lịch và cắm trại.' },
+            { ko: '이렇게 저의 일상생활과 지난 주말 이야기를 마치겠습니다. 감사합니다.', vi: 'Tôi xin kết thúc câu chuyện về sinh hoạt hằng ngày và cuối tuần vừa qua tại đây. Xin cảm ơn.' }
+          ]
+        ]
+      },
+      {
+        id: 8,
+        num: 'Bài 8',
+        icon: '🌤️',
+        titleKo: '날씨',
+        titleVi: 'Thời tiết và bốn mùa',
+        paragraphs: [
+          [
+            { ko: '안녕하세요. 오늘은 날씨와 계절에 대해서 이야기하겠습니다.', vi: 'Xin chào. Hôm nay tôi sẽ nói về thời tiết và các mùa trong năm.' },
+            { ko: '저는 한국의 사계절을 좋아합니다.', vi: 'Tôi thích bốn mùa của Hàn Quốc.' },
+            { ko: '한국에는 봄, 여름, 가을, 겨울이 있습니다.', vi: 'Ở Hàn Quốc có mùa xuân, mùa hè, mùa thu và mùa đông.' },
+            { ko: '계절마다 날씨가 다르고 할 수 있는 활동도 다릅니다.', vi: 'Mỗi mùa thời tiết đều khác nhau và các hoạt động có thể làm cũng khác nhau.' }
+          ],
+          [
+            { ko: '먼저 봄에는 날씨가 아주 따뜻해요.', vi: 'Trước tiên, vào mùa xuân thời tiết rất ấm áp.' },
+            { ko: '하늘이 맑고 꽃도 많이 핍니다.', vi: 'Bầu trời trong xanh và hoa cũng nở rất nhiều.' },
+            { ko: '그래서 저는 봄에 공원에서 산책하는 것을 좋아합니다.', vi: 'Vì vậy vào mùa xuân tôi thích đi dạo ở công viên.' },
+            { ko: '날씨가 좋으면 친구와 같이 산책할까요? 사진도 찍고 맛있는 음식도 먹고 싶습니다.', vi: 'Nếu trời đẹp thì cùng bạn đi dạo nhé? Tôi muốn vừa chụp ảnh vừa ăn món ngon.' }
+          ],
+          [
+            { ko: '여름에는 날씨가 정말 더워요.', vi: 'Vào mùa hè thời tiết thật sự rất nóng.' },
+            { ko: '가끔 비가 많이 오고 날씨가 흐려요. 그리고 바람이 불기도 합니다.', vi: 'Thỉnh thoảng mưa rất to và trời âm u. Và thỉnh thoảng cũng có gió thổi nữa.' },
+            { ko: '날씨가 너무 더우면 밖에서 운동을 못 해요.', vi: 'Nếu trời quá nóng thì không thể tập thể dục ở bên ngoài được.' },
+            { ko: '그래서 저는 친구와 같이 수영장에 가고 싶습니다.', vi: 'Vì vậy tôi muốn đi hồ bơi cùng với bạn.' },
+            { ko: '수영을 하면 기분도 좋고 아주 시원해요.', vi: 'Nếu đi bơi thì tâm trạng vừa vui vừa rất mát mẻ.' },
+            { ko: '한국 사람들은 여름에 냉면이나 삼계탕을 자주 먹습니다.', vi: 'Người Hàn Quốc thường ăn mì lạnh hoặc gà hầm sâm vào mùa hè.' }
+          ],
+          [
+            { ko: '가을에는 날씨가 시원하고 하늘이 맑습니다.', vi: 'Vào mùa thu thời tiết mát mẻ và bầu trời trong xanh.' },
+            { ko: '저는 가을을 가장 좋아합니다.', vi: 'Tôi thích mùa thu nhất.' },
+            { ko: '날씨가 너무 덥지도 않고 춥지도 않아서 밖에서 활동하기 좋아요.', vi: 'Vì trời không quá nóng cũng không quá lạnh nên rất thích hợp để hoạt động ngoài trời.' },
+            { ko: '친구와 같이 공원에서 산책할까요? 아니면 테니스를 칠까요?', vi: 'Đi dạo công viên cùng bạn nhé? Hay là đi đánh tennis nhỉ?' },
+            { ko: '저는 가을에 사진을 많이 찍고 싶습니다.', vi: 'Vào mùa thu tôi muốn chụp thật nhiều ảnh.' }
+          ],
+          [
+            { ko: '마지막으로 겨울에는 날씨가 아주 추워요.', vi: 'Cuối cùng, vào mùa đông thời tiết rất lạnh.' },
+            { ko: '가끔 눈이 와요. 바람도 많이 불어서 밖에 나가기가 어려워요.', vi: 'Thỉnh thoảng có tuyết rơi. Vì gió cũng thổi mạnh nên rất khó đi ra ngoài.' },
+            { ko: '날씨가 너무 추우면 운동을 못 해요.', vi: 'Nếu trời quá lạnh thì không thể tập thể dục được.' },
+            { ko: '하지만 겨울에는 스키장에 갈 수 있습니다.', vi: 'Tuy nhiên vào mùa đông có thể đi đến khu trượt tuyết.' },
+            { ko: '친구와 같이 스키를 탈까요? 정말 재미있을 것 같습니다.', vi: 'Cùng bạn đi trượt tuyết nhé? Có vẻ sẽ rất thú vị đấy.' }
+          ],
+          [
+            { ko: '이번 주 토요일에는 날씨가 어떨까요?', vi: 'Thứ Bảy tuần này thời tiết sẽ thế nào nhỉ?' },
+            { ko: '일기예보를 보니까 비가 오고 조금 추울 거예요.', vi: 'Xem dự báo thời tiết thì thấy trời sẽ mưa và hơi lạnh.' },
+            { ko: '그래서 밖에 나가지 않고 집에서 한국어를 공부할 거예요.', vi: 'Vì vậy tôi sẽ không ra ngoài mà sẽ ở nhà học tiếng Hàn.' },
+            { ko: '저는 날씨에 따라 할 수 있는 활동이 달라서 모든 계절이 좋습니다.', vi: 'Vì tùy theo thời tiết mà các hoạt động có thể làm khác nhau nên tôi thích tất cả các mùa.' },
+            { ko: '앞으로 한국의 다양한 계절을 경험하고 싶습니다.', vi: 'Sau này tôi muốn trải nghiệm các mùa đa dạng của Hàn Quốc.' }
+          ]
+        ]
+      }
+    ];
+
+    /**
+     * 2. TỪ ĐIỂN CHI TIẾT CHO TOÀN BỘ TỪ VỰNG TRONG 8 BÀI
+     * Mỗi mục gồm: vi (nghĩa đầy đủ), short (nghĩa ngắn hiển thị dưới chữ), base (từ gốc nếu chia đuôi)
+     */
+    const VOCAB_DICT = {
+      // --- Đại từ, Chào hỏi, Giao tiếp ---
+      '안녕하세요': { vi: 'xin chào', short: 'xin chào', base: '안녕하다' },
+      '여러분': { vi: 'các bạn / mọi người', short: 'mọi người' },
+      '반가워요': { vi: 'rất vui được gặp', short: 'rất vui gặp', base: '반갑다' },
+      '감사합니다': { vi: 'xin cảm ơn', short: 'cảm ơn', base: '감사하다' },
+      '저': { vi: 'tôi (khiêm nhường)', short: 'tôi' },
+      '제': { vi: 'của tôi', short: 'của tôi' },
+      '제가': { vi: 'tôi (chủ ngữ)', short: 'tôi', base: '저 + 가' },
+      '저의': { vi: 'của tôi', short: 'của tôi', base: '저 + 의' },
+      '저도': { vi: 'tôi cũng', short: 'tôi cũng', base: '저 + 도' },
+      '우리': { vi: 'chúng tôi / của chúng ta', short: 'chúng tôi' },
+      '자기': { vi: 'bản thân / của mình', short: 'bản thân' },
+      '누구': { vi: 'ai', short: 'ai' },
+      '서로': { vi: 'lẫn nhau', short: 'lẫn nhau' },
+      'Josesh': { vi: 'Josesh (tên riêng)', short: 'Josesh' },
+      '민수': { vi: 'Minsu (tên riêng)', short: 'Minsu' },
+      '유진': { vi: 'Yujin (tên riêng)', short: 'Yujin' },
+      '크리스': { vi: 'Chris (tên riêng)', short: 'Chris' },
+      '에릭': { vi: 'Eric (tên riêng)', short: 'Eric' },
+      '안나': { vi: 'Anna (tên riêng)', short: 'Anna' },
+      '다니엘': { vi: 'Daniel (tên riêng)', short: 'Daniel' },
+      'example@email.com': { vi: 'địa chỉ email mẫu', short: 'email mẫu' },
+      '씨': { vi: 'anh/chị/bạn (gọi lịch sự)', short: 'anh/chị/bạn' },
+      '씨라고': { vi: 'gọi là -ssi', short: 'là -ssi', base: '씨 + 라고' },
+      '네': { vi: 'vâng / của bạn', short: 'vâng/của bạn' },
+      '저기요': { vi: 'xin lỗi cho hỏi / này bạn ơi', short: 'cho hỏi ạ' },
+      '어서': { vi: 'mau / xin mời', short: 'xin mời' },
+      '오세요라고': { vi: 'nói là "mời vào"', short: 'nói mời vào', base: '오세요 + 라고' },
+      '하셨죠': { vi: 'đã nói đúng không?', short: 'đã nói phải ko', base: '하다' },
+      '부탁해요': { vi: 'nhờ vả / mong giúp đỡ', short: 'mong giúp đỡ', base: '부탁하다' },
+
+      // --- Quốc gia, Nghề nghiệp, Con người ---
+      '사람': { vi: 'người', short: 'người' },
+      '사람들': { vi: 'những người / mọi người', short: 'mọi người', base: '사람 + 들' },
+      '베트남': { vi: 'Việt Nam', short: 'Việt Nam' },
+      '한국': { vi: 'Hàn Quốc', short: 'Hàn Quốc' },
+      '한국어': { vi: 'tiếng Hàn', short: 'tiếng Hàn' },
+      '미국': { vi: 'Mỹ (Hoa Kỳ)', short: 'Mỹ' },
+      '중국': { vi: 'Trung Quốc', short: 'Trung Quốc' },
+      '일본': { vi: 'Nhật Bản', short: 'Nhật Bản' },
+      '프랑스': { vi: 'Pháp', short: 'Pháp' },
+      '러시아': { vi: 'Nga', short: 'Nga' },
+      '브라질': { vi: 'Brazil', short: 'Brazil' },
+      '말레이시아': { vi: 'Malaysia', short: 'Malaysia' },
+      '몽골': { vi: 'Mông Cổ', short: 'Mông Cổ' },
+      '독일': { vi: 'Đức', short: 'Đức' },
+      '그리스': { vi: 'Hy Lạp', short: 'Hy Lạp' },
+      '호주': { vi: 'Úc', short: 'Úc' },
+      '태국': { vi: 'Thái Lan', short: 'Thái Lan' },
+      '캐나다': { vi: 'Canada', short: 'Canada' },
+      '아르헨티나': { vi: 'Argentina', short: 'Argentina' },
+      '나라': { vi: 'đất nước / quốc gia', short: 'đất nước' },
+      '학생': { vi: 'học sinh / sinh viên', short: 'học sinh' },
+      '대학생': { vi: 'sinh viên đại học', short: 'SV đại học' },
+      '대학원생': { vi: 'nghiên cứu sinh cao học', short: 'học viên cao học' },
+      '친구': { vi: 'bạn bè', short: 'bạn' },
+      '친구들': { vi: 'những người bạn', short: 'các bạn', base: '친구 + 들' },
+      '선생님': { vi: 'giáo viên / thầy cô', short: 'giáo viên' },
+      '의사': { vi: 'bác sĩ', short: 'bác sĩ' },
+      '기자': { vi: 'nhà báo / phóng viên', short: 'nhà báo' },
+      '회사원': { vi: 'nhân viên công ty', short: 'NV công ty' },
+      '배우': { vi: 'diễn viên', short: 'diễn viên' },
+      '가수': { vi: 'ca sĩ', short: 'ca sĩ' },
+      '프로그래머': { vi: 'lập trình viên', short: 'lập trình viên' },
+      '요리사': { vi: 'đầu bếp', short: 'đầu bếp' },
+      '운동선수': { vi: 'vận động viên', short: 'vận động viên' },
+      '직원': { vi: 'nhân viên', short: 'nhân viên' },
+      '직원들': { vi: 'các nhân viên', short: 'các NV', base: '직원 + 들' },
+      '직업': { vi: 'nghề nghiệp', short: 'nghề nghiệp' },
+      '이름': { vi: 'tên', short: 'tên' },
+      '허리': { vi: 'lưng / eo', short: 'lưng' },
+      '메일': { vi: 'thư điện tử (email)', short: 'email' },
+      '주소': { vi: 'địa chỉ', short: 'địa chỉ' },
+
+      // --- Từ chỉ định, Vị trí, Đồ vật lớp học & nhà cửa ---
+      '이': { vi: 'này / răng (tùy ngữ cảnh)', short: 'này' },
+      '그': { vi: 'đó / ấy', short: 'đó' },
+      '저기': { vi: 'đằng kia', short: 'đằng kia' },
+      '여기': { vi: 'ở đây / đây', short: 'ở đây' },
+      '거기': { vi: 'ở đó / đó', short: 'ở đó' },
+      '이거': { vi: 'cái này', short: 'cái này' },
+      '그거': { vi: 'cái đó', short: 'cái đó' },
+      '저거': { vi: 'cái kia', short: 'cái kia' },
+      '뭐예요': { vi: 'là cái gì?', short: 'là gì?', base: '무엇 + 이에요' },
+      '무엇': { vi: 'cái gì', short: 'cái gì' },
+      '어느': { vi: 'nào', short: 'nào' },
+      '어떤': { vi: 'nào / như thế nào', short: 'loại nào' },
+      '어떨까요': { vi: 'sẽ như thế nào nhỉ?', short: 'thế nào nhỉ', base: '어떻다' },
+      '얼마예요': { vi: 'bao nhiêu tiền?', short: 'bao nhiêu tiền', base: '얼마 + 이에요' },
+      '앞': { vi: 'phía trước', short: 'trước' },
+      '뒤': { vi: 'phía sau', short: 'sau' },
+      '옆': { vi: 'bên cạnh', short: 'bên cạnh' },
+      '위': { vi: 'bên trên', short: 'trên' },
+      '아래': { vi: 'bên dưới', short: 'dưới' },
+      '밑': { vi: 'dưới / gầm', short: 'dưới gầm' },
+      '안': { vi: 'bên trong / không', short: 'trong / không' },
+      '밖': { vi: 'bên ngoài', short: 'ngoài' },
+      '근처': { vi: 'gần / lân cận', short: 'gần' },
+      '주변': { vi: 'xung quanh', short: 'xung quanh' },
+      '중': { vi: 'trong số / giữa', short: 'trong số' },
+      '교실': { vi: 'lớp học / phòng học', short: 'lớp học' },
+      '방': { vi: 'phòng / căn phòng', short: 'phòng' },
+      '집': { vi: 'nhà / ngôi nhà', short: 'nhà' },
+      '부엌': { vi: 'nhà bếp', short: 'nhà bếp' },
+      '화장실': { vi: 'nhà vệ sinh', short: 'nhà vệ sinh' },
+      '창문': { vi: 'cửa sổ', short: 'cửa sổ' },
+      '문': { vi: 'cửa', short: 'cửa' },
+      '벽': { vi: 'bức tường', short: 'tường' },
+      '책상': { vi: 'bàn học / bàn làm việc', short: 'bàn học' },
+      '의자': { vi: 'cái ghế', short: 'ghế' },
+      '컴퓨터': { vi: 'máy tính', short: 'máy tính' },
+      '노트북': { vi: 'máy tính xách tay (laptop)', short: 'laptop' },
+      '시계': { vi: 'đồng hồ', short: 'đồng hồ' },
+      '가방': { vi: 'cặp sách / túi xách', short: 'cặp/túi' },
+      '물건': { vi: 'đồ vật / món đồ', short: 'đồ vật' },
+      '책': { vi: 'sách', short: 'sách' },
+      '공책': { vi: 'quyển vở', short: 'vở' },
+      '연필': { vi: 'bút chì', short: 'bút chì' },
+      '볼펜': { vi: 'bút bi', short: 'bút bi' },
+      '지우개': { vi: 'cục tẩy', short: 'cục tẩy' },
+      '필통': { vi: 'hộp bút', short: 'hộp bút' },
+      '휴대폰': { vi: 'điện thoại di động', short: 'điện thoại' },
+      '침대': { vi: 'giường ngủ', short: 'giường' },
+      '텔레비전': { vi: 'ti vi', short: 'ti vi' },
+      '소파': { vi: 'ghế sofa', short: 'sofa' },
+      '거울': { vi: 'cái gương', short: 'gương' },
+      '옷걸이': { vi: 'móc treo quần áo', short: 'móc áo' },
+      '에어컨': { vi: 'máy điều hòa', short: 'điều hòa' },
+      '냉장고': { vi: 'tủ lạnh', short: 'tủ lạnh' },
+      '세탁기': { vi: 'máy giặt', short: 'máy giặt' },
+      '와이파이': { vi: 'Wi-Fi', short: 'Wi-Fi' },
+      '아이디': { vi: 'tên đăng nhập (ID)', short: 'ID' },
+      '비밀번호': { vi: 'mật khẩu', short: 'mật khẩu' },
+      '안경': { vi: 'kính mắt', short: 'kính mắt' },
+      '상자': { vi: 'cái hộp', short: 'cái hộp' },
+      '자전거': { vi: 'xe đạp', short: 'xe đạp' },
+      '우산': { vi: 'cái ô / cái dù', short: 'ô (dù)' },
+      '쓰레기봉투': { vi: 'túi đựng rác', short: 'túi rác' },
+      '교통카드': { vi: 'thẻ giao thông', short: 'thẻ giao thông' },
+      '옷': { vi: 'quần áo', short: 'quần áo' },
+      '한복': { vi: 'trang phục truyền thống Hanbok', short: 'Hanbok' },
+      '사진': { vi: 'bức ảnh', short: 'ảnh' },
+
+      // --- Địa điểm ---
+      '장소': { vi: 'địa điểm', short: 'địa điểm' },
+      '공공장소': { vi: 'nơi công cộng', short: 'nơi công cộng' },
+      '카페': { vi: 'quán cà phê', short: 'quán cà phê' },
+      '가게': { vi: 'cửa hàng / tiệm', short: 'cửa hàng' },
+      '편의점': { vi: 'cửa hàng tiện lợi', short: 'CH tiện lợi' },
+      '학교': { vi: 'trường học', short: 'trường học' },
+      '문구점': { vi: 'tiệm văn phòng phẩm', short: 'tiệm VPP' },
+      '공원': { vi: 'công viên', short: 'công viên' },
+      '식당': { vi: 'nhà hàng / quán ăn', short: 'nhà hàng' },
+      '도서관': { vi: 'thư viện', short: 'thư viện' },
+      '스포츠': { vi: 'thể thao', short: 'thể thao' },
+      '센터': { vi: 'trung tâm', short: 'trung tâm' },
+      '명동': { vi: 'khu phố Myeongdong', short: 'Myeongdong' },
+      '강남': { vi: 'khu Gangnam', short: 'Gangnam' },
+      '영화관': { vi: 'rạp chiếu phim', short: 'rạp phim' },
+      '백화점': { vi: 'trung tâm thương mại', short: 'TTTM' },
+      '서점': { vi: 'hiệu sách', short: 'hiệu sách' },
+      '노래방': { vi: 'quán karaoke', short: 'karaoke' },
+      '산': { vi: 'núi', short: 'núi' },
+      '바다': { vi: 'biển', short: 'biển' },
+      '제주도': { vi: 'đảo Jeju', short: 'đảo Jeju' },
+      '한강공원': { vi: 'công viên sông Hàn', short: 'CV sông Hàn' },
+      '한강': { vi: 'sông Hàn', short: 'sông Hàn' },
+      '경복궁': { vi: 'cung Gyeongbokgung', short: 'cung Gyeongbok' },
+      '인사동': { vi: 'phố cổ Insadong', short: 'Insadong' },
+      '캠핑장': { vi: 'khu cắm trại', short: 'khu cắm trại' },
+      '수영장': { vi: 'hồ bơi / bể bơi', short: 'hồ bơi' },
+      '스키장': { vi: 'khu trượt tuyết', short: 'khu trượt tuyết' },
+
+      // --- Đồ ăn, Thức uống, Trái cây ---
+      '음식': { vi: 'đồ ăn / thức ăn', short: 'đồ ăn' },
+      '밥': { vi: 'cơm / bữa ăn', short: 'cơm' },
+      '빵': { vi: 'bánh mì', short: 'bánh mì' },
+      '샌드위치': { vi: 'bánh sandwich', short: 'sandwich' },
+      '햄샌드위치': { vi: 'sandwich thịt nguội', short: 'sandwich thịt' },
+      '케이크': { vi: 'bánh kem', short: 'bánh kem' },
+      '초콜릿': { vi: 'sô-cô-la', short: 'sô-cô-la' },
+      '빙수': { vi: 'đá bào Bingsu', short: 'đá bào' },
+      '녹차': { vi: 'trà xanh', short: 'trà xanh' },
+      '아이스크림': { vi: 'kem', short: 'kem' },
+      '음료수': { vi: 'đồ uống / nước giải khát', short: 'đồ uống' },
+      '물': { vi: 'nước lọc', short: 'nước' },
+      '차': { vi: 'trà', short: 'trà' },
+      '우유': { vi: 'sữa tươi', short: 'sữa' },
+      '딸기우유': { vi: 'sữa dâu', short: 'sữa dâu' },
+      '초코우유': { vi: 'sữa sô-cô-la', short: 'sữa sô-cô-la' },
+      '주스': { vi: 'nước ép', short: 'nước ép' },
+      '커피': { vi: 'cà phê', short: 'cà phê' },
+      '콜라': { vi: 'nước ngọt coca', short: 'coca' },
+      '사이다': { vi: 'nước chanh có ga', short: 'nước chanh ga' },
+      '과일': { vi: 'trái cây / hoa quả', short: 'trái cây' },
+      '사과': { vi: 'quả táo', short: 'táo' },
+      '딸기': { vi: 'dâu tây', short: 'dâu tây' },
+      '수박': { vi: 'dưa hấu', short: 'dưa hấu' },
+      '바나나': { vi: 'chuối', short: 'chuối' },
+      '오렌지': { vi: 'quả cam', short: 'cam' },
+      '키위': { vi: 'quả kiwi', short: 'kiwi' },
+      '망고': { vi: 'quả xoài', short: 'xoài' },
+      '도시락': { vi: 'cơm hộp', short: 'cơm hộp' },
+      '삼각김밥': { vi: 'cơm nắm tam giác', short: 'cơm nắm' },
+      '메뉴': { vi: 'thực đơn (menu)', short: 'thực đơn' },
+      '비빔밥': { vi: 'cơm trộn Bibimbap', short: 'cơm trộn' },
+      '불고기': { vi: 'thịt bò nướng Bulgogi', short: 'thịt bò nướng' },
+      '삼겹살': { vi: 'thịt ba chỉ nướng', short: 'thịt ba chỉ' },
+      '갈비탕': { vi: 'canh sườn bò', short: 'canh sườn' },
+      '김치찌개': { vi: 'canh kim chi', short: 'canh kim chi' },
+      '김치': { vi: 'kim chi', short: 'kim chi' },
+      '떡볶이': { vi: 'bánh gạo cay Tteokbokki', short: 'bánh gạo cay' },
+      '김밥': { vi: 'cơm cuộn Kimbap', short: 'cơm cuộn' },
+      '치즈김밥': { vi: 'cơm cuộn phô mai', short: 'kimbap phô mai' },
+      '냉면': { vi: 'mì lạnh', short: 'mì lạnh' },
+      '라면': { vi: 'mì gói / mì cay', short: 'mì gói' },
+      '우동': { vi: 'mì Udon', short: 'mì Udon' },
+      '삼계탕': { vi: 'gà hầm sâm', short: 'gà hầm sâm' },
+      '피자': { vi: 'bánh pizza', short: 'pizza' },
+      '햄버거': { vi: 'bánh hamburger', short: 'hamburger' },
+      '스파게티': { vi: 'mì Ý spaghetti', short: 'mì Ý' },
+      '핫도그': { vi: 'xúc xích hotdog', short: 'hotdog' },
+      '식사': { vi: 'bữa ăn', short: 'bữa ăn' },
+      '바비큐': { vi: 'tiệc nướng BBQ', short: 'BBQ' },
+      '파티': { vi: 'bữa tiệc', short: 'tiệc' },
+
+      // --- Số đếm, Đơn vị, Tiền tệ ---
+      '하나': { vi: 'một / tên riêng Hana', short: 'một / Hana' },
+      '한': { vi: 'một (đứng trước đơn vị) / đã làm', short: 'một / đã làm' },
+      '둘': { vi: 'hai', short: 'hai' },
+      '셋': { vi: 'ba', short: 'ba' },
+      '세': { vi: 'ba (đứng trước đơn vị)', short: 'ba' },
+      '가지': { vi: 'loại / thứ', short: 'loại' },
+      '그릇': { vi: 'bát / tô / phần', short: 'bát/phần' },
+      '병': { vi: 'chai / lọ', short: 'chai' },
+      '잔': { vi: 'ly / cốc / tách', short: 'ly/cốc' },
+      '개': { vi: 'cái / chiếc', short: 'cái' },
+      '판': { vi: 'chiếc / vỉ (pizza)', short: 'chiếc/ổ' },
+      '원': { vi: 'won (tiền Hàn Quốc)', short: 'won' },
+      '이천': { vi: 'hai nghìn (2.000)', short: '2.000' },
+      '이천오백': { vi: 'hai nghìn năm trăm (2.500)', short: '2.500' },
+      '삼천': { vi: 'ba nghìn (3.000)', short: '3.000' },
+      '오천': { vi: 'năm nghìn (5.000)', short: '5.000' },
+      '만': { vi: 'mười nghìn (10.000)', short: '10.000' },
+
+      // --- Thời gian, Lịch trình, Mùa, Thời tiết ---
+      '지금': { vi: 'bây giờ', short: 'bây giờ' },
+      '오늘': { vi: 'hôm nay', short: 'hôm nay' },
+      '내일': { vi: 'ngày mai', short: 'ngày mai' },
+      '모레': { vi: 'ngày kia', short: 'ngày kia' },
+      '매일': { vi: 'mỗi ngày / hằng ngày', short: 'mỗi ngày' },
+      '매달': { vi: 'mỗi tháng / hằng tháng', short: 'mỗi tháng' },
+      '항상': { vi: 'luôn luôn', short: 'luôn luôn' },
+      '자주': { vi: 'thường xuyên', short: 'thường xuyên' },
+      '가끔': { vi: 'thỉnh thoảng', short: 'thỉnh thoảng' },
+      '보통': { vi: 'thông thường', short: 'thường' },
+      '요즘': { vi: 'dạo này / gần đây', short: 'dạo này' },
+      '처음': { vi: 'lần đầu tiên', short: 'lần đầu' },
+      '이제': { vi: 'bây giờ', short: 'bây giờ' },
+      '앞으로': { vi: 'sau này / về sau', short: 'sau này' },
+      '앞으로도': { vi: 'sau này cũng', short: 'sau này cũng' },
+      '때': { vi: 'khi / lúc', short: 'khi/lúc' },
+      '후에': { vi: 'sau khi', short: 'sau khi', base: '후 + 에' },
+      '아침': { vi: 'buổi sáng / bữa sáng', short: 'buổi sáng' },
+      '오전': { vi: 'buổi sáng (AM)', short: 'sáng (AM)' },
+      '점심': { vi: 'buổi trưa / bữa trưa', short: 'buổi trưa' },
+      '오후': { vi: 'buổi chiều (PM)', short: 'buổi chiều' },
+      '저녁': { vi: 'buổi tối / bữa tối', short: 'buổi tối' },
+      '밤': { vi: 'ban đêm', short: 'ban đêm' },
+      '시간': { vi: 'thời gian / tiếng', short: 'thời gian' },
+      '평일': { vi: 'ngày thường (T2-T6)', short: 'ngày thường' },
+      '주말': { vi: 'cuối tuần', short: 'cuối tuần' },
+      '주': { vi: 'tuần', short: 'tuần' },
+      '이번': { vi: 'lần này / này', short: 'lần này' },
+      '다음': { vi: 'tiếp theo / sau', short: 'tiếp theo' },
+      '지난': { vi: 'vừa qua / trước', short: 'trước' },
+      '지난주': { vi: 'tuần trước', short: 'tuần trước' },
+      '마지막': { vi: 'cuối cùng', short: 'cuối cùng' },
+      '마지막으로': { vi: 'cuối cùng là', short: 'cuối cùng' },
+      '날': { vi: 'ngày', short: 'ngày' },
+      '월요일': { vi: 'thứ Hai', short: 'thứ Hai' },
+      '화요일': { vi: 'thứ Ba', short: 'thứ Ba' },
+      '화요일이고': { vi: 'là thứ Ba và', short: 'là T3 và', base: '화요일 + 이고' },
+      '수요일': { vi: 'thứ Tư', short: 'thứ Tư' },
+      '목요일': { vi: 'thứ Năm', short: 'thứ Năm' },
+      '금요일': { vi: 'thứ Sáu', short: 'thứ Sáu' },
+      '토요일': { vi: 'thứ Bảy', short: 'thứ Bảy' },
+      '일요일': { vi: 'Chủ Nhật', short: 'Chủ Nhật' },
+      '날씨': { vi: 'thời tiết', short: 'thời tiết' },
+      '계절': { vi: 'mùa', short: 'mùa' },
+      '사계절': { vi: 'bốn mùa', short: 'bốn mùa' },
+      '봄': { vi: 'mùa xuân', short: 'mùa xuân' },
+      '여름': { vi: 'mùa hè', short: 'mùa hè' },
+      '가을': { vi: 'mùa thu', short: 'mùa thu' },
+      '겨울': { vi: 'mùa đông', short: 'mùa đông' },
+      '하늘': { vi: 'bầu trời', short: 'bầu trời' },
+      '꽃': { vi: 'hoa', short: 'hoa' },
+      '비': { vi: 'mưa', short: 'mưa' },
+      '눈': { vi: 'tuyết', short: 'tuyết' },
+      '바람': { vi: 'gió', short: 'gió' },
+      '일기예보': { vi: 'dự báo thời tiết', short: 'dự báo TT' },
+
+      // --- Danh từ Hoạt động, Sở thích, Trừu tượng ---
+      '일상생활': { vi: 'sinh hoạt hằng ngày', short: 'sinh hoạt' },
+      '일': { vi: 'việc / công việc', short: 'việc' },
+      '이야기': { vi: 'câu chuyện', short: 'câu chuyện' },
+      '수업': { vi: 'buổi học / tiết học', short: 'tiết học' },
+      '숙제': { vi: 'bài tập về nhà', short: 'bài tập' },
+      '운동': { vi: 'thể dục / thể thao', short: 'thể thao' },
+      '영화': { vi: 'bộ phim', short: 'phim' },
+      '음악': { vi: 'âm nhạc', short: 'âm nhạc' },
+      '요리': { vi: 'nấu ăn / món ăn', short: 'nấu ăn' },
+      '쇼핑': { vi: 'mua sắm', short: 'mua sắm' },
+      '약속': { vi: 'cuộc hẹn / lời hứa', short: 'cuộc hẹn' },
+      '경치': { vi: 'phong cảnh', short: 'phong cảnh' },
+      '풍경': { vi: 'phong cảnh / cảnh sắc', short: 'phong cảnh' },
+      '아르바이트': { vi: 'việc làm thêm', short: 'làm thêm' },
+      '문화': { vi: 'văn hóa', short: 'văn hóa' },
+      '공연': { vi: 'buổi biểu diễn', short: 'biểu diễn' },
+      '할인': { vi: 'giảm giá', short: 'giảm giá' },
+      '혜택': { vi: 'ưu đãi / lợi ích', short: 'ưu đãi' },
+      '화장': { vi: 'trang điểm', short: 'trang điểm' },
+      '농구': { vi: 'bóng rổ', short: 'bóng rổ' },
+      '축구': { vi: 'bóng đá', short: 'bóng đá' },
+      '테니스': { vi: 'quần vợt (tennis)', short: 'tennis' },
+      '수영': { vi: 'bơi lội', short: 'bơi lội' },
+      '스키': { vi: 'trượt tuyết', short: 'trượt tuyết' },
+      '캠핑': { vi: 'cắm trại', short: 'cắm trại' },
+      '물놀이': { vi: 'chơi dưới nước / tắm biển', short: 'chơi nước' },
+      '활동': { vi: 'hoạt động', short: 'hoạt động' },
+      '기분': { vi: 'tâm trạng / cảm giác', short: 'tâm trạng' },
+      '것': { vi: 'cái / việc (danh từ phụ thuộc)', short: 'việc/điều' },
+      '수': { vi: 'khả năng / cách (có thể)', short: 'có thể' },
+      '예를': { vi: 'lấy ví dụ', short: 'ví dụ', base: '예 + 를' },
+      '들어': { vi: 'ví dụ / lắng nghe', short: 'ví dụ/nghe', base: '들다 / 듣다' },
+
+      // --- Liên từ, Phó từ, Tính từ định ngữ ---
+      '그리고': { vi: 'và / rồi thì', short: 'và' },
+      '하지만': { vi: 'nhưng / tuy nhiên', short: 'nhưng' },
+      '그런데': { vi: 'thế nhưng / nhân tiện', short: 'thế nhưng' },
+      '그래서': { vi: 'vì vậy / cho nên', short: 'vì vậy' },
+      '그래도': { vi: 'dù vậy / tuy thế', short: 'dù vậy' },
+      '아니면': { vi: 'hoặc là / nếu không thì', short: 'hoặc là' },
+      '먼저': { vi: 'trước tiên / trước hết', short: 'trước tiên' },
+      '그다음': { vi: 'tiếp theo đó', short: 'tiếp theo' },
+      '그다음에': { vi: 'sau đó / tiếp theo đó', short: 'sau đó' },
+      '함께': { vi: 'cùng nhau', short: 'cùng nhau' },
+      '같이': { vi: 'cùng nhau / cùng với', short: 'cùng' },
+      '혼자': { vi: 'một mình', short: 'một mình' },
+      '모두': { vi: 'tất cả / mọi người', short: 'tất cả' },
+      '모든': { vi: 'mọi / tất cả', short: 'mọi/tất cả' },
+      '여러': { vi: 'nhiều / các loại', short: 'nhiều' },
+      '다른': { vi: 'khác', short: 'khác', base: '다르다' },
+      '큰': { vi: 'lớn / to', short: 'lớn', base: '크다' },
+      '작은': { vi: 'nhỏ / bé', short: 'nhỏ', base: '작다' },
+      '좋은': { vi: 'tốt / đẹp', short: 'tốt', base: '좋다' },
+      '맛있는': { vi: 'ngon', short: 'ngon', base: '맛있다' },
+      '매운': { vi: 'cay', short: 'cay', base: '맵다' },
+      '특별한': { vi: 'đặc biệt', short: 'đặc biệt', base: '특별하다' },
+      '아름다운': { vi: 'xinh đẹp / tuyệt đẹp', short: 'tuyệt đẹp', base: '아름답다' },
+      '다양한': { vi: 'đa dạng / phong phú', short: 'đa dạng', base: '다양하다' },
+      '정말': { vi: 'thật sự / rất', short: 'thật sự' },
+      '아주': { vi: 'rất / vô cùng', short: 'rất' },
+      '너무': { vi: 'quá / rất', short: 'quá' },
+      '많이': { vi: 'nhiều', short: 'nhiều' },
+      '조금': { vi: 'một chút / hơi', short: 'một chút' },
+      '조금만': { vi: 'chỉ một chút', short: 'chỉ 1 chút' },
+      '잘': { vi: 'tốt / giỏi / hay', short: 'tốt' },
+      '가장': { vi: 'nhất', short: 'nhất' },
+      '더': { vi: 'hơn / thêm', short: 'hơn' },
+      '특히': { vi: 'đặc biệt là', short: 'đặc biệt' },
+      '열심히': { vi: 'chăm chỉ / hết mình', short: 'chăm chỉ' },
+      '일찍': { vi: 'sớm', short: 'sớm' },
+      '늦게': { vi: 'muộn / trễ', short: 'muộn', base: '늦다' },
+      '빨리': { vi: 'nhanh', short: 'nhanh' },
+      '천천히': { vi: 'chậm rãi / từ tốn', short: 'chậm rãi' },
+      '다시': { vi: 'lại / một lần nữa', short: 'lại' },
+      '이렇게': { vi: 'như thế này', short: 'như thế này' },
+      '못': { vi: 'không thể', short: 'không thể' },
+      '대해': { vi: 'về (chủ đề)', short: 'về', base: '대하다' },
+      '대해서': { vi: 'về (chủ đề)', short: 'về', base: '대하다' },
+      '따라': { vi: 'tùy theo / theo', short: 'tùy theo', base: '따르다' },
+
+      // --- Động từ & Tính từ (Chia đuôi đầy đủ trong 8 bài) ---
+      '아니에요': { vi: 'không phải là', short: 'không phải', base: '아니다' },
+      '있어요': { vi: 'có / ở', short: 'có', base: '있다' },
+      '있어': { vi: 'có không / có (thân mật)', short: 'có', base: '있다' },
+      '있고': { vi: 'có và', short: 'có và', base: '있다' },
+      '있는': { vi: 'có / đang ở', short: 'có', base: '있다' },
+      '있으면': { vi: 'nếu có', short: 'nếu có', base: '있다' },
+      '있습니다': { vi: 'có (trang trọng)', short: 'có', base: '있다' },
+      '없어요': { vi: 'không có', short: 'không có', base: '없다' },
+      '없어서': { vi: 'vì không có', short: 'vì ko có', base: '없다' },
+      '없으면': { vi: 'nếu không có', short: 'nếu ko có', base: '없다' },
+      '해요': { vi: 'làm / gọi là', short: 'làm', base: '하다' },
+      '하고': { vi: 'làm rồi / và', short: 'làm rồi', base: '하다' },
+      '할': { vi: 'sẽ làm / để làm', short: 'sẽ làm', base: '하다' },
+      '하면': { vi: 'nếu làm', short: 'nếu làm', base: '하다' },
+      '합니다': { vi: 'làm (trang trọng)', short: 'làm', base: '하다' },
+      '하지': { vi: 'làm (dùng với phủ định)', short: 'làm', base: '하다' },
+      '않아요': { vi: 'không (phủ định)', short: 'không', base: '않다' },
+      '않고': { vi: 'không ... mà', short: 'không ... mà', base: '않다' },
+      '않아서': { vi: 'vì không', short: 'vì không', base: '않다' },
+      '않으려고': { vi: 'định không / cố gắng không', short: 'cố ko', base: '않다' },
+      '거예요': { vi: 'sẽ (tương lai)', short: 'sẽ', base: '-(으)ㄹ 거예요' },
+      '돼요': { vi: 'được / ổn', short: 'được', base: '되다' },
+      '공부해요': { vi: 'học bài', short: 'học', base: '공부하다' },
+      '공부하는': { vi: 'đang học', short: 'đang học', base: '공부하다' },
+      '공부할': { vi: 'khi học / sẽ học', short: 'học', base: '공부하다' },
+      '공부하고': { vi: 'học rồi', short: 'học rồi', base: '공부하다' },
+      '배우는': { vi: 'đang học / theo học', short: 'đang học', base: '배우다' },
+      '배워요': { vi: 'học (từ ai đó)', short: 'học', base: '배우다' },
+      '배우고': { vi: 'đang học', short: 'đang học', base: '배우다' },
+      '배울': { vi: 'sẽ học', short: 'sẽ học', base: '배우다' },
+      '소개할게요': { vi: 'tôi sẽ giới thiệu', short: 'sẽ giới thiệu', base: '소개하다' },
+      '소개하고': { vi: 'giới thiệu', short: 'giới thiệu', base: '소개하다' },
+      '소개해': { vi: 'giới thiệu', short: 'giới thiệu', base: '소개하다' },
+      '싶어요': { vi: 'muốn', short: 'muốn', base: '싶다' },
+      '싶습니다': { vi: 'muốn (trang trọng)', short: 'muốn', base: '싶다' },
+      '가진': { vi: 'có / sở hữu', short: 'có/sở hữu', base: '가지다' },
+      '가지고': { vi: 'mang theo', short: 'mang theo', base: '가지다' },
+      '보내요': { vi: 'gửi / trải qua', short: 'gửi', base: '보내다' },
+      '보낼': { vi: 'sẽ trải qua / dành', short: 'sẽ dành', base: '보내다' },
+      '만났을': { vi: 'khi đã gặp', short: 'khi gặp', base: '만나다' },
+      '만나는': { vi: 'gặp', short: 'gặp', base: '만나다' },
+      '만나서': { vi: 'được gặp nên', short: 'gặp nên', base: '만나다' },
+      '만나요': { vi: 'gặp gỡ', short: 'gặp', base: '만나다' },
+      '만날': { vi: 'sẽ gặp', short: 'sẽ gặp', base: '만나다' },
+      '만났어요': { vi: 'đã gặp', short: 'đã gặp', base: '만나다' },
+      '웃으면서': { vi: 'vừa cười vừa', short: 'vừa cười', base: '웃다' },
+      '인사해요': { vi: 'chào hỏi', short: 'chào hỏi', base: '인사하다' },
+      '굽히고': { vi: 'cúi gập xuống rồi', short: 'cúi xuống', base: '굽히다' },
+      '부를': { vi: 'gọi', short: 'gọi', base: '부르다' },
+      '붙여요': { vi: 'gắn thêm / dán vào', short: 'gắn thêm', base: '붙이다' },
+      '붙이지': { vi: 'gắn thêm', short: 'gắn thêm', base: '붙이다' },
+      '생활하는': { vi: 'đang sinh sống', short: 'sinh sống', base: '생활하다' },
+      '와요': { vi: 'đến / về / rơi (tuyết)', short: 'đến/về', base: '오다' },
+      '올': { vi: 'sẽ đến', short: 'sẽ đến', base: '오다' },
+      '오고': { vi: 'đến / rơi (mưa) và', short: 'đến/rơi', base: '오다' },
+      '와서': { vi: 'về rồi / đến rồi', short: 'về rồi', base: '오다' },
+      '왔어요': { vi: 'đã về / đã đến', short: 'đã về', base: '오다' },
+      '가요': { vi: 'đi', short: 'đi', base: '가다' },
+      '가면': { vi: 'nếu đi / khi đến', short: 'khi đi', base: '가다' },
+      '가서': { vi: 'đi rồi / đến rồi', short: 'đi rồi', base: '가다' },
+      '갈': { vi: 'sẽ đi / có thể đi', short: 'đi', base: '가다' },
+      '가고': { vi: 'đi', short: 'đi', base: '가다' },
+      '갔어요': { vi: 'đã đi', short: 'đã đi', base: '가다' },
+      '시원해요': { vi: 'mát mẻ', short: 'mát mẻ', base: '시원하다' },
+      '시원하고': { vi: 'mát mẻ và', short: 'mát mẻ và', base: '시원하다' },
+      '사용해요': { vi: 'sử dụng', short: 'sử dụng', base: '사용하다' },
+      '사용할': { vi: 'có thể sử dụng', short: 'sử dụng', base: '사용하다' },
+      '물어봐요': { vi: 'hỏi thăm / hỏi', short: 'hỏi', base: '물어보다' },
+      '편리해요': { vi: 'tiện lợi', short: 'tiện lợi', base: '편리하다' },
+      '보세요': { vi: 'hãy thử xem', short: 'hãy thử', base: '보다' },
+      '봐요': { vi: 'xem / nhìn', short: 'xem', base: '보다' },
+      '보거나': { vi: 'xem hoặc', short: 'xem hoặc', base: '보다' },
+      '볼': { vi: 'xem / sẽ xem', short: 'xem', base: '보다' },
+      '보고': { vi: 'xem / ngắm', short: 'ngắm/xem', base: '보다' },
+      '보니까': { vi: 'xem thì thấy', short: 'xem thấy', base: '보다' },
+      '주셔서': { vi: 'vì đã ... cho', short: 'vì đã cho', base: '주다' },
+      '주세요': { vi: 'hãy cho tôi / làm ơn cho', short: 'cho tôi', base: '주다' },
+      '드릴까요': { vi: 'tôi đưa/lấy cho nhé?', short: 'lấy cho nhé', base: '드리다' },
+      '대답해요': { vi: 'trả lời', short: 'trả lời', base: '대답하다' },
+      '말해요': { vi: 'nói', short: 'nói', base: '말하다' },
+      '사요': { vi: 'mua', short: 'mua', base: '사다' },
+      '살': { vi: 'mua (có thể mua)', short: 'mua', base: '사다' },
+      '샀어요': { vi: 'đã mua', short: 'đã mua', base: '사다' },
+      '열어요': { vi: 'mở (cửa)', short: 'mở', base: '열다' },
+      '쇼핑해서': { vi: 'vì đi mua sắm nên', short: 'mua sắm nên', base: '쇼핑하다' },
+      '쇼핑해요': { vi: 'đi mua sắm', short: 'mua sắm', base: '쇼핑하다' },
+      '쇼핑하는': { vi: 'việc mua sắm', short: 'mua sắm', base: '쇼핑하다' },
+      '쇼핑할': { vi: 'sẽ mua sắm', short: 'sẽ mua sắm', base: '쇼핑하다' },
+      '즐거웠어요': { vi: 'đã rất vui vẻ', short: 'đã rất vui', base: '즐겁다' },
+      '즐거워요': { vi: 'vui vẻ / thích thú', short: 'vui vẻ', base: '즐겁다' },
+      '일어나요': { vi: 'thức dậy', short: 'thức dậy', base: '일어나다' },
+      '일어났어요': { vi: 'đã thức dậy', short: 'đã dậy', base: '일어나다' },
+      '일어나는': { vi: 'việc thức dậy', short: 'thức dậy', base: '일어나다' },
+      '먹어요': { vi: 'ăn', short: 'ăn', base: '먹다' },
+      '먹은': { vi: 'đã ăn', short: 'đã ăn', base: '먹다' },
+      '먹고': { vi: 'ăn rồi / ăn', short: 'ăn rồi', base: '먹다' },
+      '먹었어요': { vi: 'đã ăn', short: 'đã ăn', base: '먹다' },
+      '먹을': { vi: 'sẽ ăn', short: 'sẽ ăn', base: '먹다' },
+      '먹습니다': { vi: 'ăn (trang trọng)', short: 'ăn', base: '먹다' },
+      '마셔요': { vi: 'uống', short: 'uống', base: '마시다' },
+      '읽어요': { vi: 'đọc', short: 'đọc', base: '읽다' },
+      '이야기해요': { vi: 'trò chuyện / nói chuyện', short: 'trò chuyện', base: '이야기하다' },
+      '이야기하고': { vi: 'trò chuyện rồi', short: 'trò chuyện', base: '이야기하다' },
+      '이야기하겠습니다': { vi: 'tôi sẽ kể / nói về', short: 'sẽ kể về', base: '이야기하다' },
+      '전화해요': { vi: 'gọi điện thoại', short: 'gọi điện', base: '전화하다' },
+      '숙제해요': { vi: 'làm bài tập về nhà', short: 'làm bài tập', base: '숙제하다' },
+      '좋아해서': { vi: 'vì thích nên', short: 'vì thích', base: '좋아하다' },
+      '좋아해요': { vi: 'thích', short: 'thích', base: '좋아하다' },
+      '좋아하고': { vi: 'vừa thích vừa', short: 'thích và', base: '좋아하다' },
+      '좋아하지만': { vi: 'thích nhưng mà', short: 'thích nhưng', base: '좋아하다' },
+      '좋아합니다': { vi: 'thích (trang trọng)', short: 'thích', base: '좋아하다' },
+      '운동해요': { vi: 'tập thể dục', short: 'tập TD', base: '운동하다' },
+      '들어요': { vi: 'nghe', short: 'nghe', base: '듣다' },
+      '요리해요': { vi: 'nấu ăn', short: 'nấu ăn', base: '요리하다' },
+      '피곤하면': { vi: 'nếu mệt thì', short: 'nếu mệt', base: '피곤하다' },
+      '자요': { vi: 'ngủ', short: 'ngủ', base: '자다' },
+      '자지': { vi: 'ngủ (dùng với phủ định)', short: 'ngủ', base: '자다' },
+      '자고': { vi: 'ngủ rồi', short: 'ngủ và', base: '자다' },
+      '바쁘지만': { vi: 'bận rộn nhưng mà', short: 'bận nhưng', base: '바쁘다' },
+      '깨끗해요': { vi: 'sạch sẽ', short: 'sạch sẽ', base: '깨끗하다' },
+      '깨끗하고': { vi: 'sạch sẽ và', short: 'sạch sẽ và', base: '깨끗하다' },
+      '친절해요': { vi: 'thân thiện / tốt bụng', short: 'thân thiện', base: '친절하다' },
+      '친절해서': { vi: 'vì thân thiện nên', short: 'thân thiện nên', base: '친절하다' },
+      '맛있어요': { vi: 'ngon', short: 'ngon', base: '맛있다' },
+      '맛있고': { vi: 'ngon và', short: 'ngon và', base: '맛있다' },
+      '맛없지': { vi: 'không ngon / dở', short: 'dở', base: '맛없다' },
+      '맵고': { vi: 'cay và', short: 'cay và', base: '맵다' },
+      '주문해요': { vi: 'gọi món / đặt hàng', short: 'gọi món', base: '주문하다' },
+      '비싸요': { vi: 'đắt tiền', short: 'đắt', base: '비싸다' },
+      '좋아요': { vi: 'tốt / thích', short: 'tốt/thích', base: '좋다' },
+      '좋아서': { vi: 'vì đẹp / vì tốt nên', short: 'vì đẹp nên', base: '좋다' },
+      '좋으면': { vi: 'nếu đẹp / nếu tốt', short: 'nếu đẹp', base: '좋다' },
+      '좋고': { vi: 'tốt và / vui và', short: 'tốt và', base: '좋다' },
+      '좋습니다': { vi: 'tốt / thích (trang trọng)', short: 'tốt/thích', base: '좋다' },
+      '청소하고': { vi: 'dọn dẹp và', short: 'dọn dẹp', base: '청소하다' },
+      '빨래해요': { vi: 'giặt quần áo', short: 'giặt giũ', base: '빨래하다' },
+      '쉬어요': { vi: 'nghỉ ngơi', short: 'nghỉ ngơi', base: '쉬다' },
+      '쉴': { vi: 'sẽ nghỉ ngơi', short: 'sẽ nghỉ', base: '쉬다' },
+      '산책해요': { vi: 'đi dạo', short: 'đi dạo', base: '산책하다' },
+      '산책하는': { vi: 'việc đi dạo', short: 'đi dạo', base: '산책하다' },
+      '산책할까요': { vi: 'đi dạo nhé?', short: 'đi dạo nhé?', base: '산책하다' },
+      '노래해요': { vi: 'hát', short: 'hát', base: '노래하다' },
+      '등산해요': { vi: 'leo núi', short: 'leo núi', base: '등산하다' },
+      '등산할': { vi: 'sẽ leo núi', short: 'sẽ leo núi', base: '등산하다' },
+      '구경하고': { vi: 'ngắm cảnh / tham quan rồi', short: 'ngắm/tham quan', base: '구경하다' },
+      '구경했어요': { vi: 'đã tham quan / ngắm', short: 'đã tham quan', base: '구경하다' },
+      '찍어요': { vi: 'chụp (ảnh)', short: 'chụp', base: '찍다' },
+      '찍을': { vi: 'sẽ chụp', short: 'sẽ chụp', base: '찍다' },
+      '찍었어요': { vi: 'đã chụp', short: 'đã chụp', base: '찍다' },
+      '찍고': { vi: 'chụp rồi', short: 'chụp và', base: '찍다' },
+      '여행할': { vi: 'sẽ đi du lịch', short: 'sẽ du lịch', base: '여행하다' },
+      '여행하고': { vi: 'du lịch và', short: 'du lịch và', base: '여행하다' },
+      '기대돼요': { vi: 'rất mong chờ / háo hức', short: 'mong chờ', base: '기대되다' },
+      '받을': { vi: 'có thể nhận được', short: 'nhận', base: '받다' },
+      '세수하고': { vi: 'rửa mặt rồi', short: 'rửa mặt', base: '세수하다' },
+      '이를': { vi: 'răng (đánh răng)', short: 'răng', base: '이 + 를' },
+      '닦아요': { vi: 'đánh (răng) / lau', short: 'đánh răng', base: '닦다' },
+      '닦았어요': { vi: 'đã đánh (răng)', short: 'đã đánh răng', base: '닦다' },
+      '샤워하고': { vi: 'tắm vòi sen rồi', short: 'tắm rồi', base: '샤워하다' },
+      '입어요': { vi: 'mặc (quần áo)', short: 'mặc', base: '입다' },
+      '입었어요': { vi: 'đã mặc', short: 'đã mặc', base: '입다' },
+      '입고': { vi: 'mặc rồi', short: 'mặc rồi', base: '입다' },
+      '끝나면': { vi: 'khi kết thúc / xong', short: 'khi xong', base: '끝나다' },
+      '끝나고': { vi: 'kết thúc rồi', short: 'xong rồi', base: '끝나다' },
+      '걸었어요': { vi: 'đã đi bộ', short: 'đã đi bộ', base: '걷다' },
+      '농구했어요': { vi: 'đã chơi bóng rổ', short: 'chơi bóng rổ', base: '농구하다' },
+      '수영하고': { vi: 'bơi lội và', short: 'bơi và', base: '수영하다' },
+      '쳐요': { vi: 'đánh / chơi (tennis)', short: 'đánh/chơi', base: '치다' },
+      '칠까요': { vi: 'chơi (tennis) nhé?', short: 'đánh nhé?', base: '치다' },
+      '도착했어요': { vi: 'đã đến nơi', short: 'đã đến nơi', base: '도착하다' },
+      '빌렸어요': { vi: 'đã thuê / đã mượn', short: 'đã thuê', base: '빌리다' },
+      '재미있었어요': { vi: 'đã rất thú vị / vui', short: 'rất thú vị', base: '재미있다' },
+      '재미있을': { vi: 'sẽ thú vị', short: 'sẽ thú vị', base: '재미있다' },
+      '캠핑하는': { vi: 'việc cắm trại', short: 'cắm trại', base: '캠핑하다' },
+      '마치겠습니다': { vi: 'tôi xin kết thúc', short: 'xin kết thúc', base: '마치다' },
+      '다르고': { vi: 'khác nhau và', short: 'khác và', base: '다르다' },
+      '다릅니다': { vi: 'khác nhau', short: 'khác nhau', base: '다르다' },
+      '달라서': { vi: 'vì khác nhau nên', short: 'vì khác nên', base: '다르다' },
+      '따뜻해요': { vi: 'ấm áp', short: 'ấm áp', base: '따뜻하다' },
+      '맑고': { vi: 'trong xanh và', short: 'trong và', base: '맑다' },
+      '맑습니다': { vi: 'trong xanh / quang đãng', short: 'trong xanh', base: '맑다' },
+      '핍니다': { vi: 'nở (hoa)', short: 'nở hoa', base: '피다' },
+      '더워요': { vi: 'nóng bức', short: 'nóng', base: '덥다' },
+      '더우면': { vi: 'nếu nóng', short: 'nếu nóng', base: '덥다' },
+      '덥지도': { vi: 'cũng không nóng', short: 'ko nóng', base: '덥다' },
+      '흐려요': { vi: 'âm u / nhiều mây', short: 'âm u', base: '흐리다' },
+      '불기도': { vi: 'thỉnh thoảng cũng thổi', short: 'cũng thổi', base: '불다' },
+      '불어서': { vi: 'vì thổi nên', short: 'vì thổi nên', base: '불다' },
+      '춥지도': { vi: 'cũng không lạnh', short: 'ko lạnh', base: '춥다' },
+      '추워요': { vi: 'lạnh lẽo', short: 'lạnh', base: '춥다' },
+      '추우면': { vi: 'nếu lạnh', short: 'nếu lạnh', base: '춥다' },
+      '추울': { vi: 'sẽ lạnh', short: 'sẽ lạnh', base: '춥다' },
+      '활동하기': { vi: 'việc hoạt động', short: 'hoạt động', base: '활동하다' },
+      '나가기가': { vi: 'việc đi ra ngoài', short: 'ra ngoài', base: '나가다' },
+      '나가지': { vi: 'đi ra ngoài', short: 'ra ngoài', base: '나가다' },
+      '어려워요': { vi: 'khó khăn', short: 'khó', base: '어렵다' },
+      '탈까요': { vi: 'trượt / đi nhé?', short: 'trượt nhé?', base: '타다' },
+      '같습니다': { vi: 'có vẻ như / dường như', short: 'có vẻ như', base: '같다' },
+      '경험하고': { vi: 'trải nghiệm', short: 'trải nghiệm', base: '경험하다' }
+    };
+
+    /**
+     * 3. QUY TẮC TÁCH TRỢ TỪ & ĐUÔI "LÀ" (이에요/예요) TỰ ĐỘNG
+     * Sắp xếp từ dài đến ngắn để tách chính xác 100% các danh từ gắn trợ từ.
+     */
+    const PARTICLE_RULES = [
+      { suffix: '에서는', note: 'trợ từ "ở (tại) ... thì"' },
+      { suffix: '에게는', note: 'trợ từ "đối với ... thì"' },
+      { suffix: '이에요', note: 'đuôi câu "là ..."' },
+      { suffix: '예요', note: 'đuôi câu "là ..."' },
+      { suffix: '하고', note: 'liên từ "và / cùng với"' },
+      { suffix: '부터', note: 'trợ từ "từ (thời gian/nơi)"' },
+      { suffix: '까지', note: 'trợ từ "đến / tới"' },
+      { suffix: '에는', note: 'trợ từ "ở / vào ... thì"' },
+      { suffix: '에도', note: 'trợ từ "ở / đến ... cũng"' },
+      { suffix: '에서', note: 'trợ từ "ở / tại / từ"' },
+      { suffix: '에게', note: 'trợ từ "cho / đến (ai đó)"' },
+      { suffix: '마다', note: 'trợ từ "mỗi / từng"' },
+      { suffix: '이나', note: 'liên từ "hoặc là"' },
+      { suffix: '쯤', note: 'trợ từ "khoảng chừng"' },
+      { suffix: '만', note: 'trợ từ "chỉ"' },
+      { suffix: '은', note: 'trợ từ chủ đề' },
+      { suffix: '는', note: 'trợ từ chủ đề' },
+      { suffix: '이', note: 'trợ từ chủ ngữ' },
+      { suffix: '가', note: 'trợ từ chủ ngữ' },
+      { suffix: '을', note: 'trợ từ tân ngữ' },
+      { suffix: '를', note: 'trợ từ tân ngữ' },
+      { suffix: '에', note: 'trợ từ địa điểm / thời gian ("ở / vào")' },
+      { suffix: '의', note: 'trợ từ sở hữu ("của")' },
+      { suffix: '도', note: 'trợ từ "cũng"' },
+      { suffix: '와', note: 'liên từ "và / với"' },
+      { suffix: '과', note: 'liên từ "và / với"' },
+      { suffix: '나', note: 'liên từ "hoặc"' }
+    ];
+
+    /**
+     * Phân tích một từ tiếng Hàn (tách dấu câu, tra trực tiếp, xử lý số/giờ/ngày, hoặc tách trợ từ)
+     */
+    function analyzeToken(rawToken, sentenceContext = '') {
+      // Tách dấu câu đầu và cuối
+      const match = rawToken.match(/^([“"'(\[]*)(.*?)([”"')\].,?!~]*)$/);
+      const leadPunct = match ? match[1] : '';
+      const clean = match ? match[2] : rawToken;
+      const trailPunct = match ? match[3] : '';
+
+      // Ngữ cảnh đặc biệt: "네" trước danh từ là "của cậu/bạn", còn "네," là "vâng"
+      if (clean === '네') {
+        if (trailPunct.includes(',')) {
+          return { clean, leadPunct, trailPunct, vi: 'vâng / ừ', short: 'vâng', base: '', particleNote: '' };
+        }
+        return { clean, leadPunct, trailPunct, vi: 'của bạn / của cậu', short: 'của cậu', base: '너 + 의', particleNote: 'đại từ sở hữu thân mật' };
+      }
+      // Ngữ cảnh đặc biệt: "들어" trong "예를 들어" vs "이야기를 들어"
+      if (clean === '들어' && sentenceContext.includes('예를')) {
+        return { clean, leadPunct, trailPunct, vi: 'ví dụ (cụm 예를 들어)', short: 'ví dụ', base: '들다', particleNote: '' };
+      }
+      if (clean === '들어' && sentenceContext.includes('이야기를')) {
+        return { clean, leadPunct, trailPunct, vi: 'lắng nghe', short: 'lắng nghe', base: '듣다', particleNote: '' };
+      }
+      // Ngữ cảnh "한" trong "운동을 한 후에" / "주말에 한 일" vs số lượng "한 그릇/병/잔/개/판"
+      if (clean === '한') {
+        if (sentenceContext.includes('후에') || sentenceContext.includes('한 일')) {
+          return { clean, leadPunct, trailPunct, vi: 'đã làm', short: 'đã làm', base: '하다', particleNote: 'định ngữ quá khứ' };
+        }
+        return { clean, leadPunct, trailPunct, vi: 'một (1)', short: 'một', base: '하나', particleNote: 'số từ đứng trước danh từ đơn vị' };
+      }
+      // Ngữ cảnh "안" đứng trước động từ là "không"
+      if (clean === '안' && (sentenceContext.includes('안 돼요') || sentenceContext.includes('안 먹어요') || sentenceContext.includes('안 마셔요') || sentenceContext.includes('안 해요'))) {
+        return { clean, leadPunct, trailPunct, vi: 'không (phủ định)', short: 'không', base: '', particleNote: 'phó từ phủ định' };
+      }
+      // Ngữ cảnh "하나 식당"
+      if (clean === '하나' && sentenceContext.includes('하나 식당')) {
+        return { clean, leadPunct, trailPunct, vi: 'Hana (tên nhà hàng)', short: 'Hana', base: '', particleNote: 'tên riêng' };
+      }
+
+      // 1. Tra trực tiếp trong từ điển
+      if (VOCAB_DICT[clean]) {
+        const entry = VOCAB_DICT[clean];
+        return {
+          clean,
+          leadPunct,
+          trailPunct,
+          vi: entry.vi,
+          short: entry.short || entry.vi,
+          base: entry.base || '',
+          particleNote: ''
+        };
+      }
+
+      // 2. Xử lý số giờ / phút / tháng / ngày / tiếng (VD: 7시에, 30분부터, 10월, 24시간)
+      const numUnitMatch = clean.match(/^(\d+)(시간|월|일|시|분)(.*)$/);
+      if (numUnitMatch) {
+        const [, num, unit, rest] = numUnitMatch;
+        const unitMap = { '시간': 'tiếng', '월': 'tháng', '일': 'ngày', '시': 'giờ', '분': 'phút' };
+        let viText = unit === '월' || unit === '일' ? `${unitMap[unit]} ${num}` : `${num} ${unitMap[unit]}`;
+        let shortText = viText;
+        let pNote = '';
+        if (rest) {
+          const pRule = PARTICLE_RULES.find(r => r.suffix === rest);
+          if (pRule) {
+            pNote = `Gắn "${rest}": ${pRule.note}`;
+            if (rest === '부터') shortText = `từ ${viText}`;
+            else if (rest === '까지') shortText = `đến ${viText}`;
+            else if (rest === '쯤') shortText = `khoảng ${viText}`;
+          }
+        }
+        return { clean, leadPunct, trailPunct, vi: viText, short: shortText, base: `${num}${unit}`, particleNote: pNote };
+      }
+
+      // 3. Tự động tách trợ từ & đuôi "이에요/예요"
+      for (const rule of PARTICLE_RULES) {
+        if (clean.endsWith(rule.suffix) && clean.length > rule.suffix.length) {
+          const stem = clean.slice(0, -rule.suffix.length);
+          if (VOCAB_DICT[stem]) {
+            const entry = VOCAB_DICT[stem];
+            let shortVi = entry.short || entry.vi;
+            let fullVi = entry.vi;
+
+            // Gắn nghĩa ngắn tự nhiên cho các trợ từ hay gặp
+            if (rule.suffix === '이에요' || rule.suffix === '예요') {
+              shortVi = `là ${shortVi}`;
+              fullVi = `là ${entry.vi}`;
+            } else if (rule.suffix === '도' || rule.suffix === '에도') {
+              shortVi = `cũng ${shortVi}`;
+            } else if (rule.suffix === '하고') {
+              shortVi = `${shortVi} và`;
+            } else if (rule.suffix === '마다') {
+              shortVi = `mỗi ${shortVi}`;
+              fullVi = `mỗi ${entry.vi}`;
+            } else if (rule.suffix === '만') {
+              shortVi = `chỉ ${shortVi}`;
+            }
+
+            return {
+              clean,
+              leadPunct,
+              trailPunct,
+              vi: fullVi,
+              short: shortVi,
+              base: stem,
+              particleNote: `${stem} + ${rule.suffix} (${rule.note})`
+            };
+          }
+        }
+      }
+
+      // Fallback an toàn (trường hợp rất hiếm)
+      return { clean, leadPunct, trailPunct, vi: clean, short: clean, base: '', particleNote: '' };
+    }
+
+    /**
+     * 4. TRẠNG THÁI ỨNG DỤNG (STATE MANAGEMENT)
+     */
+    const state = {
+      currentLessonIndex: 0,
+      showWordGloss: true,        // Hiện nghĩa từng từ dưới chữ Hàn
+      showSentenceTrans: true,    // Hiện bản dịch câu tiếng Việt
+      activeTab: 'reading',       // 'reading' | 'vocab'
+      revealedSentences: new Set(), // Cho phép xem lén từng câu riêng lẻ khi đang ẩn tổng
+      revealedVocabCards: new Set(), // Cho phép lật từng thẻ từ vựng khi đang ẩn tổng
+      selectedWord: null,
+      fontSizeLevel: 2,           // 1 (nhỏ), 2 (vừa), 3 (lớn), 4 (rất lớn)
+      speechRate: 0.9,
+      isPlayingLesson: false,
+      completedLessons: new Set(),
+      vocabSearchQuery: ''
+    };
+
+    // Khôi phục tiến độ và giao diện từ localStorage an toàn
+    function loadSavedPreferences() {
+      try {
+        const savedDone = JSON.parse(localStorage.getItem('kr_completed_lessons') || '[]');
+        if (Array.isArray(savedDone)) {
+          state.completedLessons = new Set(savedDone);
+        }
+        const savedTheme = localStorage.getItem('kr_theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        // Bỏ qua lỗi bộ nhớ nếu chạy trong iframe hạn chế
+      }
+    }
+
+    function saveCompletedLessons() {
+      try {
+        localStorage.setItem('kr_completed_lessons', JSON.stringify([...state.completedLessons]));
+      } catch (e) {}
+    }
+
+    /**
+     * 5. PHÁT ÂM TIẾNG HÀN (WEB SPEECH API - ko-KR)
+     */
+    function stopSpeaking() {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+      state.isPlayingLesson = false;
+      document.querySelectorAll('.speaking-sentence').forEach(el => el.classList.remove('speaking-sentence'));
+      updatePlayLessonButton();
+    }
+
+    function speakKorean(text, onEndCallback = null) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('Trình duyệt của bạn chưa hỗ trợ đọc giọng nói.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ko-KR';
+        utter.rate = state.speechRate;
+
+        // Ưu tiên chọn giọng tiếng Hàn tự nhiên nếu có
+        const voices = window.speechSynthesis.getVoices();
+        const koVoice = voices.find(v => v.lang.toLowerCase().startsWith('ko'));
+        if (koVoice) utter.voice = koVoice;
+
+        utter.onend = () => {
+          if (onEndCallback) onEndCallback();
+        };
+        utter.onerror = () => {
+          if (onEndCallback) onEndCallback();
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('Không thể phát âm thanh lúc này.');
+        if (onEndCallback) onEndCallback();
+      }
+    }
+
+    function playEntireLesson() {
+      if (state.isPlayingLesson) {
+        stopSpeaking();
+        return;
+      }
+      const lesson = LESSONS[state.currentLessonIndex];
+      const allSentences = [];
+      lesson.paragraphs.forEach((p, pIdx) => {
+        p.forEach((s, sIdx) => {
+          allSentences.push({ key: `${pIdx}-${sIdx}`, ko: s.ko });
+        });
+      });
+
+      state.isPlayingLesson = true;
+      updatePlayLessonButton();
+
+      let idx = 0;
+      function playNext() {
+        if (!state.isPlayingLesson || idx >= allSentences.length) {
+          stopSpeaking();
+          return;
+        }
+        const item = allSentences[idx];
+        document.querySelectorAll('.speaking-sentence').forEach(el => el.classList.remove('speaking-sentence'));
+        const card = document.querySelector(`[data-sentence-key="${item.key}"]`);
+        if (card) {
+          card.classList.add('speaking-sentence');
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        idx++;
+        speakKorean(item.ko, () => {
+          if (state.isPlayingLesson) {
+            setTimeout(playNext, 260);
+          }
+        });
+      }
+      playNext();
+    }
+
+    function updatePlayLessonButton() {
+      const btn = document.getElementById('btnPlayLesson');
+      const txt = document.getElementById('textPlayLesson');
+      const icon = document.getElementById('iconPlayLesson');
+      if (state.isPlayingLesson) {
+        txt.textContent = 'Dừng đọc';
+        icon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="2" />';
+        btn.classList.add('ring-2', 'ring-emerald-400');
+      } else {
+        txt.textContent = 'Nghe cả bài';
+        icon.innerHTML = '<path d="M8 5v14l11-7z" />';
+        btn.classList.remove('ring-2', 'ring-emerald-400');
+      }
+    }
+
+    /**
+     * 6. HIỂN THỊ TOAST & BẢNG TRA TỪ NHANH (WORD INSPECTOR)
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const box = document.getElementById('toastBox');
+      box.textContent = message;
+      box.classList.remove('opacity-0', '-translate-y-3', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', '-translate-y-3', 'pointer-events-none');
+      }, 2200);
+    }
+
+    function openWordInspector(analyzed) {
+      state.selectedWord = analyzed;
+      const panel = document.getElementById('wordInspector');
+      const koEl = document.getElementById('inspWordKo');
+      const baseEl = document.getElementById('inspBaseKo');
+      const viEl = document.getElementById('inspMeaningVi');
+      const noteEl = document.getElementById('inspGrammarNote');
+
+      koEl.textContent = analyzed.clean;
+      viEl.textContent = analyzed.vi;
+
+      if (analyzed.base && analyzed.base !== analyzed.clean) {
+        baseEl.textContent = `Từ gốc: ${analyzed.base}`;
+        baseEl.classList.remove('hidden');
+      } else {
+        baseEl.classList.add('hidden');
+      }
+
+      if (analyzed.particleNote) {
+        noteEl.textContent = `Cấu tạo: ${analyzed.particleNote}`;
+        noteEl.classList.remove('hidden');
+      } else {
+        noteEl.classList.add('hidden');
+      }
+
+      panel.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+    }
+
+    function closeWordInspector() {
+      const panel = document.getElementById('wordInspector');
+      panel.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+      state.selectedWord = null;
+      document.querySelectorAll('.word-chip-active').forEach(el => {
+        el.classList.remove('word-chip-active', 'bg-indigo-100', 'dark:bg-indigo-900/70', 'ring-2', 'ring-indigo-400');
+      });
+    }
+
+    /**
+     * 7. RENDER GIAO DIỆN CHÍNH
+     */
+    function updateToggleControlsUI() {
+      const masterOn = state.showWordGloss || state.showSentenceTrans;
+      const btnMaster = document.getElementById('btnMasterToggle');
+      const txtMaster = document.getElementById('textMasterToggle');
+      const iconEye = document.getElementById('iconMasterEye');
+
+      if (masterOn) {
+        btnMaster.setAttribute('aria-pressed', 'true');
+        txtMaster.textContent = 'Ẩn Nghĩa Tiếng Việt Tổng';
+        btnMaster.className = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 shadow-sm active:scale-95 bg-indigo-600 hover:bg-indigo-700 text-white';
+        iconEye.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />';
+      } else {
+        btnMaster.setAttribute('aria-pressed', 'false');
+        txtMaster.textContent = 'Hiện Nghĩa Tiếng Việt Tổng';
+        btnMaster.className = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 shadow-sm active:scale-95 bg-emerald-600 hover:bg-emerald-700 text-white';
+        iconEye.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /><circle cx="12" cy="12" r="3" />';
+      }
+
+      const btnWord = document.getElementById('btnToggleWordGloss');
+      const btnSent = document.getElementById('btnToggleSentenceTrans');
+
+      btnWord.className = state.showWordGloss
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200';
+
+      btnSent.className = state.showSentenceTrans
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200';
+    }
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktopLessonNav');
+      const mobileNav = document.getElementById('mobileLessonNav');
+      const progressBadge = document.getElementById('progressBadge');
+
+      progressBadge.textContent = `${state.completedLessons.size}/${LESSONS.length}`;
+      desktopNav.innerHTML = '';
+      mobileNav.innerHTML = '';
+
+      LESSONS.forEach((lesson, idx) => {
+        const isActive = idx === state.currentLessonIndex;
+        const isDone = state.completedLessons.has(lesson.id);
+
+        // Nút trên Desktop Sidebar
+        const dBtn = document.createElement('button');
+        dBtn.type = 'button';
+        dBtn.className = `w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all ${
+          isActive
+            ? 'bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 font-semibold ring-1 ring-indigo-200 dark:ring-indigo-800'
+            : 'hover:bg-slate-100 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-300'
+        }`;
+        dBtn.innerHTML = `
+          <span class="text-lg shrink-0">${lesson.icon}</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-bold ${isActive ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-500 dark:text-slate-400'}">${lesson.num}</span>
+              ${isDone ? '<span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">✓</span>' : ''}
+            </div>
+            <div class="text-sm font-kr truncate">${lesson.titleKo}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${lesson.titleVi}</div>
+          </div>
+        `;
+        dBtn.addEventListener('click', () => selectLesson(idx));
+        desktopNav.appendChild(dBtn);
+
+        // Pill trên Mobile Header
+        const mBtn = document.createElement('button');
+        mBtn.type = 'button';
+        mBtn.className = `shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all border ${
+          isActive
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+        }`;
+        mBtn.innerHTML = `
+          <span>${lesson.icon}</span>
+          <span>${lesson.num}</span>
+          ${isDone ? '<span class="text-emerald-300 font-bold">✓</span>' : ''}
+        `;
+        mBtn.addEventListener('click', () => selectLesson(idx));
+        mobileNav.appendChild(mBtn);
+      });
+    }
+
+    /**
+     * Trích xuất danh sách từ vựng độc nhất trong bài hiện tại
+     */
+    function extractLessonVocab(lesson) {
+      const map = new Map();
+      lesson.paragraphs.forEach(para => {
+        para.forEach(sent => {
+          const tokens = sent.ko.trim().split(/\s+/);
+          tokens.forEach(raw => {
+            const info = analyzeToken(raw, sent.ko);
+            if (!info.clean) return;
+            const key = (info.base && !info.base.includes('+') && !info.base.includes('-')) ? info.base : info.clean;
+            if (!map.has(key)) {
+              const baseEntry = VOCAB_DICT[key];
+              map.set(key, {
+                ko: key,
+                sampleInText: info.clean,
+                vi: baseEntry ? baseEntry.vi : info.vi
+              });
+            }
+          });
+        });
+      });
+      return Array.from(map.values());
+    }
+
+    function renderLessonContent() {
+      const lesson = LESSONS[state.currentLessonIndex];
+      const totalSentences = lesson.paragraphs.reduce((acc, p) => acc + p.length, 0);
+      const lessonVocab = extractLessonVocab(lesson);
+
+      // Cập nhật Hero Card
+      document.getElementById('lessonBadge').textContent = `${lesson.icon} ${lesson.num.toUpperCase()}`;
+      document.getElementById('lessonStats').textContent = `${totalSentences} câu • ${lessonVocab.length} từ vựng`;
+      document.getElementById('lessonTitleKo').textContent = lesson.titleKo;
+      document.getElementById('lessonTitleVi').textContent = lesson.titleVi;
+
+      // Nút đánh dấu hoàn thành
+      const isDone = state.completedLessons.has(lesson.id);
+      const btnDone = document.getElementById('btnMarkDone');
+      const txtDone = document.getElementById('textMarkDone');
+      if (isDone) {
+        txtDone.textContent = 'Đã hoàn thành';
+        btnDone.className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition active:scale-95 bg-emerald-600 text-white border-emerald-600 shadow-sm';
+      } else {
+        txtDone.textContent = 'Đánh dấu xong';
+        btnDone.className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition active:scale-95 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400';
+      }
+
+      // Cập nhật Tab
+      const tabRead = document.getElementById('tabReading');
+      const tabVoc = document.getElementById('tabVocab');
+      const readCont = document.getElementById('readingContainer');
+      const vocCont = document.getElementById('vocabContainer');
+
+      if (state.activeTab === 'reading') {
+        tabRead.className = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-indigo-600 text-white shadow-sm';
+        tabVoc.className = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        readCont.classList.remove('hidden');
+        vocCont.classList.add('hidden');
+      } else {
+        tabVoc.className = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-indigo-600 text-white shadow-sm';
+        tabRead.className = 'flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        vocCont.classList.remove('hidden');
+        readCont.classList.add('hidden');
+      }
+
+      // Render phần Bài Đọc (Paragraphs -> Sentences -> Interactive Words)
+      readCont.innerHTML = '';
+      lesson.paragraphs.forEach((para, pIdx) => {
+        const paraCard = document.createElement('div');
+        paraCard.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3.5';
+
+        const paraHeader = document.createElement('div');
+        paraHeader.className = 'flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 pb-1 border-b border-slate-100 dark:border-slate-800/80';
+        paraHeader.innerHTML = `<span>Đoạn ${pIdx + 1}</span><span>Chạm vào từng từ để tra nghĩa</span>`;
+        paraCard.appendChild(paraHeader);
+
+        para.forEach((sentence, sIdx) => {
+          const sKey = `${pIdx}-${sIdx}`;
+          const isPeeked = state.revealedSentences.has(sKey);
+          const showGlossHere = state.showWordGloss || isPeeked;
+          const showTransHere = state.showSentenceTrans || isPeeked;
+
+          const sentBox = document.createElement('div');
+          sentBox.dataset.sentenceKey = sKey;
+          sentBox.className = 'rounded-xl p-3 sm:p-3.5 bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800 transition-all';
+
+          // Hàng trên: Các từ tiếng Hàn tương tác + nút Nghe câu & nút Xem lén câu
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-start justify-between gap-2.5';
+
+          const wordsWrap = document.createElement('div');
+          wordsWrap.className = 'flex flex-wrap items-start gap-x-1.5 gap-y-2 flex-1';
+
+          const tokens = sentence.ko.trim().split(/\s+/);
+          tokens.forEach(rawToken => {
+            const info = analyzeToken(rawToken, sentence.ko);
+
+            const wordBtn = document.createElement('button');
+            wordBtn.type = 'button';
+            wordBtn.className = 'group inline-flex flex-col items-center px-1.5 py-1 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/40 transition-colors text-left focus:outline-none focus:ring-2 focus:ring-indigo-400';
+
+            // Chữ tiếng Hàn
+            const krSpan = document.createElement('span');
+            krSpan.className = 'kr-word-text font-kr font-medium text-slate-900 dark:text-slate-100 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 border-b border-dashed border-slate-300 dark:border-slate-600 group-hover:border-indigo-400';
+            krSpan.textContent = `${info.leadPunct}${info.clean}${info.trailPunct}`;
+            wordBtn.appendChild(krSpan);
+
+            // Nghĩa tiếng Việt ngay dưới từng từ (ẩn/hiện theo trạng thái tổng)
+            if (showGlossHere) {
+              const glossSpan = document.createElement('span');
+              glossSpan.className = 'gloss-label mt-1 px-1.5 py-0.5 rounded-md bg-indigo-50/90 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 font-medium text-center max-w-[120px] truncate';
+              glossSpan.textContent = info.short;
+              wordBtn.appendChild(glossSpan);
+            }
+
+            wordBtn.addEventListener('click', () => {
+              document.querySelectorAll('.word-chip-active').forEach(el => {
+                el.classList.remove('word-chip-active', 'bg-indigo-100', 'dark:bg-indigo-900/70', 'ring-2', 'ring-indigo-400');
+              });
+              wordBtn.classList.add('word-chip-active', 'bg-indigo-100', 'dark:bg-indigo-900/70', 'ring-2', 'ring-indigo-400');
+              openWordInspector(info);
+            });
+
+            wordsWrap.appendChild(wordBtn);
+          });
+
+          // Cột nút tiện ích nhỏ bên phải mỗi câu (Nghe + Mắt xem riêng câu này)
+          const actionsCol = document.createElement('div');
+          actionsCol.className = 'flex items-center gap-1 shrink-0 pt-0.5';
+
+          const btnAudio = document.createElement('button');
+          btnAudio.type = 'button';
+          btnAudio.title = 'Nghe phát âm câu này';
+          btnAudio.className = 'w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300 flex items-center justify-center transition active:scale-95';
+          btnAudio.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/></svg>';
+          btnAudio.addEventListener('click', () => {
+            stopSpeaking();
+            sentBox.classList.add('speaking-sentence');
+            speakKorean(sentence.ko, () => sentBox.classList.remove('speaking-sentence'));
+          });
+
+          const btnPeek = document.createElement('button');
+          btnPeek.type = 'button';
+          btnPeek.title = showTransHere ? 'Ẩn/hiện nghĩa riêng câu này' : 'Xem nghĩa riêng câu này';
+          btnPeek.className = `w-8 h-8 rounded-lg border flex items-center justify-center transition active:scale-95 ${
+            isPeeked
+              ? 'bg-indigo-100 dark:bg-indigo-900/50 border-indigo-300 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300'
+              : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-slate-500 dark:text-slate-400'
+          }`;
+          btnPeek.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+          btnPeek.addEventListener('click', () => {
+            if (state.revealedSentences.has(sKey)) {
+              state.revealedSentences.delete(sKey);
+            } else {
+              state.revealedSentences.add(sKey);
+            }
+            renderLessonContent();
+          });
+
+          actionsCol.appendChild(btnAudio);
+          if (!state.showWordGloss || !state.showSentenceTrans) {
+            actionsCol.appendChild(btnPeek);
+          }
+
+          topRow.appendChild(wordsWrap);
+          topRow.appendChild(actionsCol);
+          sentBox.appendChild(topRow);
+
+          // Bản dịch tiếng Việt cả câu
+          if (showTransHere) {
+            const viDiv = document.createElement('div');
+            viDiv.className = 'mt-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-700/70 text-xs sm:text-sm text-slate-600 dark:text-slate-300 flex items-start gap-2 leading-relaxed';
+            viDiv.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">VN:</span><span>${sentence.vi}</span>`;
+            sentBox.appendChild(viDiv);
+          }
+
+          paraCard.appendChild(sentBox);
+        });
+
+        readCont.appendChild(paraCard);
+      });
+
+      // Render phần Bảng Từ Vựng (Tab 2)
+      renderVocabGrid(lessonVocab);
+
+      // Cập nhật nút Bài Trước / Bài Sau
+      const btnPrev = document.getElementById('btnPrevLesson');
+      const btnNext = document.getElementById('btnNextLesson');
+      btnPrev.disabled = state.currentLessonIndex === 0;
+      btnNext.disabled = state.currentLessonIndex === LESSONS.length - 1;
+      document.getElementById('labelPrevLesson').textContent = state.currentLessonIndex > 0 ? LESSONS[state.currentLessonIndex - 1].num : 'Bài trước';
+      document.getElementById('labelNextLesson').textContent = state.currentLessonIndex < LESSONS.length - 1 ? LESSONS[state.currentLessonIndex + 1].num : 'Hết 8 bài';
+    }
+
+    function renderVocabGrid(lessonVocab) {
+      const grid = document.getElementById('vocabGrid');
+      const q = state.vocabSearchQuery.trim().toLowerCase();
+      const filtered = q
+        ? lessonVocab.filter(v => v.ko.toLowerCase().includes(q) || v.vi.toLowerCase().includes(q))
+        : lessonVocab;
+
+      grid.innerHTML = '';
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-sm text-slate-500">Không tìm thấy từ vựng phù hợp.</div>';
+        return;
+      }
+
+      const globalShow = state.showWordGloss || state.showSentenceTrans;
+
+      filtered.forEach(item => {
+        const isCardRevealed = globalShow || state.revealedVocabCards.has(item.ko);
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 hover:border-indigo-400 dark:hover:border-indigo-500 transition flex items-center justify-between gap-2.5 cursor-pointer';
+
+        const leftDiv = document.createElement('div');
+        leftDiv.className = 'min-w-0';
+        leftDiv.innerHTML = `
+          <div class="font-kr font-bold text-base text-slate-900 dark:text-white truncate">${item.ko}</div>
+          <div class="text-xs sm:text-sm mt-0.5 ${isCardRevealed ? 'text-indigo-600 dark:text-indigo-400 font-medium' : 'text-slate-400 dark:text-slate-500 italic'}">
+            ${isCardRevealed ? item.vi : 'Nhấn để xem nghĩa tiếng Việt'}
+          </div>
+        `;
+
+        const soundBtn = document.createElement('button');
+        soundBtn.type = 'button';
+        soundBtn.title = 'Nghe phát âm';
+        soundBtn.className = 'w-9 h-9 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:text-indigo-600 dark:hover:text-indigo-300 flex items-center justify-center shrink-0 text-slate-500 transition active:scale-95';
+        soundBtn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/></svg>';
+        soundBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          speakKorean(item.ko);
+        });
+
+        card.addEventListener('click', () => {
+          if (!globalShow) {
+            if (state.revealedVocabCards.has(item.ko)) {
+              state.revealedVocabCards.delete(item.ko);
+            } else {
+              state.revealedVocabCards.add(item.ko);
+            }
+            renderVocabGrid(lessonVocab);
+          } else {
+            speakKorean(item.ko);
+          }
+        });
+
+        card.appendChild(leftDiv);
+        card.appendChild(soundBtn);
+        grid.appendChild(card);
+      });
+    }
+
+    function selectLesson(index) {
+      stopSpeaking();
+      closeWordInspector();
+      state.currentLessonIndex = index;
+      state.revealedSentences.clear();
+      state.revealedVocabCards.clear();
+      state.vocabSearchQuery = '';
+      document.getElementById('vocabSearchInput').value = '';
+      renderNavigation();
+      renderLessonContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyFontSize() {
+      const sizes = {
+        1: { kr: '1.02rem', gloss: '0.66rem' },
+        2: { kr: '1.18rem', gloss: '0.72rem' },
+        3: { kr: '1.34rem', gloss: '0.78rem' },
+        4: { kr: '1.52rem', gloss: '0.84rem' }
+      };
+      const cfg = sizes[state.fontSizeLevel];
+      document.documentElement.style.setProperty('--kr-size', cfg.kr);
+      document.documentElement.style.setProperty('--gloss-size', cfg.gloss);
+    }
+
+    /**
+     * 8. GẮN SỰ KIỆN CHO CÁC NÚT ĐIỀU KHIỂN
+     */
+    function setupEventListeners() {
+      // Nút Ẩn/Hiện Nghĩa Tiếng Việt Tổng
+      document.getElementById('btnMasterToggle').addEventListener('click', () => {
+        const currentlyAnyOn = state.showWordGloss || state.showSentenceTrans;
+        const nextVal = !currentlyAnyOn;
+        state.showWordGloss = nextVal;
+        state.showSentenceTrans = nextVal;
+        state.revealedSentences.clear();
+        state.revealedVocabCards.clear();
+        updateToggleControlsUI();
+        renderLessonContent();
+        showToast(nextVal ? 'Đã HIỆN toàn bộ nghĩa từ vựng & dịch câu' : 'Đã ẨN toàn bộ nghĩa tiếng Việt (chạm từ để tra)');
+      });
+
+      // Nút phụ: Chỉ bật/tắt nghĩa từng từ vựng
+      document.getElementById('btnToggleWordGloss').addEventListener('click', () => {
+        state.showWordGloss = !state.showWordGloss;
+        updateToggleControlsUI();
+        renderLessonContent();
+      });
+
+      // Nút phụ: Chỉ bật/tắt dịch cả câu
+      document.getElementById('btnToggleSentenceTrans').addEventListener('click', () => {
+        state.showSentenceTrans = !state.showSentenceTrans;
+        updateToggleControlsUI();
+        renderLessonContent();
+      });
+
+      // Chuyển Tab Bài đọc / Bảng từ vựng
+      document.getElementById('tabReading').addEventListener('click', () => {
+        state.activeTab = 'reading';
+        renderLessonContent();
+      });
+      document.getElementById('tabVocab').addEventListener('click', () => {
+        state.activeTab = 'vocab';
+        closeWordInspector();
+        renderLessonContent();
+      });
+
+      // Tìm kiếm trong Bảng từ vựng
+      document.getElementById('vocabSearchInput').addEventListener('input', (e) => {
+        state.vocabSearchQuery = e.target.value;
+        const lesson = LESSONS[state.currentLessonIndex];
+        renderVocabGrid(extractLessonVocab(lesson));
+      });
+
+      // Nghe cả bài & Đổi tốc độ
+      document.getElementById('btnPlayLesson').addEventListener('click', playEntireLesson);
+      document.getElementById('btnSpeedToggle').addEventListener('click', () => {
+        const speeds = [0.7, 0.9, 1.05];
+        const nextIdx = (speeds.indexOf(state.speechRate) + 1) % speeds.length;
+        state.speechRate = speeds[nextIdx];
+        document.getElementById('btnSpeedToggle').textContent = `${state.speechRate}x`;
+        showToast(`Tốc độ đọc: ${state.speechRate}x`);
+      });
+
+      // Đánh dấu hoàn thành bài
+      document.getElementById('btnMarkDone').addEventListener('click', () => {
+        const lesson = LESSONS[state.currentLessonIndex];
+        if (state.completedLessons.has(lesson.id)) {
+          state.completedLessons.delete(lesson.id);
+          showToast(`Đã bỏ đánh dấu ${lesson.num}`);
+        } else {
+          state.completedLessons.add(lesson.id);
+          showToast(`Tuyệt vời! Bạn đã học xong ${lesson.num} 🎉`);
+        }
+        saveCompletedLessons();
+        renderNavigation();
+        renderLessonContent();
+      });
+
+      // Bài trước / Bài sau
+      document.getElementById('btnPrevLesson').addEventListener('click', () => {
+        if (state.currentLessonIndex > 0) selectLesson(state.currentLessonIndex - 1);
+      });
+      document.getElementById('btnNextLesson').addEventListener('click', () => {
+        if (state.currentLessonIndex < LESSONS.length - 1) selectLesson(state.currentLessonIndex + 1);
+      });
+
+      // Cỡ chữ A- / A+
+      document.getElementById('btnFontDown').addEventListener('click', () => {
+        if (state.fontSizeLevel > 1) {
+          state.fontSizeLevel--;
+          applyFontSize();
+        }
+      });
+      document.getElementById('btnFontUp').addEventListener('click', () => {
+        if (state.fontSizeLevel < 4) {
+          state.fontSizeLevel++;
+          applyFontSize();
+        }
+      });
+
+      // Giao diện Sáng / Tối
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('kr_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      // Thanh tra từ nổi
+      document.getElementById('btnCloseInspector').addEventListener('click', closeWordInspector);
+      document.getElementById('btnSpeakSelectedWord').addEventListener('click', () => {
+        if (state.selectedWord) {
+          speakKorean(state.selectedWord.clean);
+        }
+      });
+    }
+
+    /**
+     * 9. KHỞI CHẠY ỨNG DỤNG KHI TẢI XONG TRANG
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedPreferences();
+      applyFontSize();
+      setupEventListeners();
+      updateToggleControlsUI();
+      renderNavigation();
+      renderLessonContent();
+
+      // Kích hoạt sẵn danh sách giọng đọc trên một số trình duyệt
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.getVoices();
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
