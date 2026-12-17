@@ -13,6 +13,11 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Firebase Auth & Firestore (Đồng bộ tiến độ theo tài khoản Google) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
   <!-- Google Fonts: Inter & Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -128,17 +133,34 @@
         </div>
       </div>
 
-      <!-- Chuyển chế độ học -->
-      <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
-        <button id="modeFlashcardBtn" onclick="setAppMode('flashcard')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-brand-600 shadow-sm">
-          Thẻ lật
-        </button>
-        <button id="modeQuizBtn" onclick="setAppMode('quiz')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
-          Trắc nghiệm
-        </button>
-        <button id="modeGridBtn" onclick="setAppMode('grid')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
-          Tổng quan
-        </button>
+      <!-- Chuyển chế độ học & Tài khoản Google -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+          <button id="modeFlashcardBtn" onclick="setAppMode('flashcard')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-brand-600 shadow-sm">
+            Thẻ lật
+          </button>
+          <button id="modeQuizBtn" onclick="setAppMode('quiz')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+            Trắc nghiệm
+          </button>
+          <button id="modeGridBtn" onclick="setAppMode('grid')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+            Tổng quan
+          </button>
+        </div>
+
+        <!-- Nút Đăng nhập Google / Thông tin tài khoản -->
+        <div id="authContainer" class="flex items-center">
+          <button id="googleLoginBtn" type="button" onclick="signInWithGoogle()"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-brand-300 hover:bg-orange-50/50 text-slate-700 text-xs font-semibold shadow-sm transition active:scale-95"
+            title="Đăng nhập Google để lưu và đồng bộ tiến độ học trên mọi thiết bị">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.14-4.06 1.14-3.12 0-5.77-2.11-6.71-4.95H1.29v3.1A12 12 0 0 0 12 24z"/>
+              <path fill="#FBBC05" d="M5.29 14.28A7.21 7.21 0 0 1 4.91 12c0-.79.14-1.56.38-2.28V6.62H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l4-3.1z"/>
+              <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l4 3.1C6.23 6.88 8.88 4.77 12 4.77z"/>
+            </svg>
+            <span>Đăng nhập Google</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -4639,13 +4661,40 @@
       return UNITS.find(u => u.num === num) || UNITS[0];
     }
 
-    function loadProgressForKey(key) {
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDJAWEmR8HYzdfv3eSSaENJg6F2F8JO618",
+      authDomain: "flashcard-seoul-1a.firebaseapp.com",
+      projectId: "flashcard-seoul-1a",
+      storageBucket: "flashcard-seoul-1a.firebasestorage.app",
+      messagingSenderId: "710198905153",
+      appId: "1:710198905153:web:0127f9490c16a2b7ed79c0"
+    };
+
+    let fbAuth = null;
+    let fbDb = null;
+    let currentUser = null;
+    let cloudUnitsProgress = null; // { "1": { cardId: "known"|"review" }, ... }
+    let cloudUnsubscribe = null;
+    let cloudSaveTimer = null;
+    let syncStatus = 'guest'; // 'guest' | 'syncing' | 'synced' | 'error'
+
+    function loadLocalProgressRaw(key) {
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : {};
       } catch (e) {
         return {};
       }
+    }
+
+    function loadProgressForKey(key) {
+      if (currentUser && cloudUnitsProgress) {
+        const unitObj = UNITS.find(u => u.storageKey === key);
+        if (unitObj) {
+          return cloudUnitsProgress[String(unitObj.num)] || {};
+        }
+      }
+      return loadLocalProgressRaw(key);
     }
 
     let activeUnitNum = loadActiveUnitNum();
@@ -4658,10 +4707,268 @@
       return loadProgressForKey(STORAGE_KEY);
     }
 
-    function saveProgress() {
+    function getUserDocRef(uid) {
+      if (!fbDb || !uid) return null;
+      return fbDb.collection('users').doc(uid).collection('progress').doc('flashcard_1a');
+    }
+
+    function setSyncStatus(status) {
+      syncStatus = status;
+      renderAuthUI();
+    }
+
+    function saveProgress(immediateCloud = true) {
+      if (currentUser && cloudUnitsProgress) {
+        cloudUnitsProgress[String(activeUnitNum)] = { ...state.progress };
+        try {
+          localStorage.setItem(`snu1a_uid_${currentUser.uid}_cache_v1`, JSON.stringify({
+            activeUnitNum,
+            activeCardId: state.deck[state.index]?.id || null,
+            units: cloudUnitsProgress
+          }));
+        } catch (e) {}
+        scheduleCloudSave(immediateCloud ? 0 : 600);
+      } else {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+        } catch (e) {}
+      }
+    }
+
+    function scheduleCloudSave(delayMs = 500) {
+      if (!currentUser || !fbDb || !cloudUnitsProgress) return;
+      clearTimeout(cloudSaveTimer);
+      setSyncStatus('syncing');
+      cloudSaveTimer = setTimeout(async () => {
+        if (!currentUser || !fbDb || !cloudUnitsProgress) return;
+        try {
+          const currentCard = state.deck[state.index];
+          await getUserDocRef(currentUser.uid).set({
+            activeUnitNum: activeUnitNum,
+            activeCardId: currentCard ? currentCard.id : null,
+            units: cloudUnitsProgress,
+            email: currentUser.email || '',
+            displayName: currentUser.displayName || '',
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+          setSyncStatus('synced');
+        } catch (err) {
+          console.error('Firestore save error:', err);
+          setSyncStatus('error');
+        }
+      }, delayMs);
+    }
+
+    function renderAuthUI() {
+      const container = document.getElementById('authContainer');
+      if (!container) return;
+
+      if (!currentUser) {
+        container.innerHTML = `
+          <button id="googleLoginBtn" type="button" onclick="signInWithGoogle()"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-brand-300 hover:bg-orange-50/50 text-slate-700 text-xs font-semibold shadow-sm transition active:scale-95"
+            title="Đăng nhập Google để lưu và đồng bộ tiến độ học trên mọi thiết bị">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.14-4.06 1.14-3.12 0-5.77-2.11-6.71-4.95H1.29v3.1A12 12 0 0 0 12 24z"/>
+              <path fill="#FBBC05" d="M5.29 14.28A7.21 7.21 0 0 1 4.91 12c0-.79.14-1.56.38-2.28V6.62H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l4-3.1z"/>
+              <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l4 3.1C6.23 6.88 8.88 4.77 12 4.77z"/>
+            </svg>
+            <span>Đăng nhập Google</span>
+          </button>
+        `;
+        return;
+      }
+
+      const displayName = currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : 'Tài khoản');
+      const shortName = displayName.length > 16 ? displayName.slice(0, 15) + '…' : displayName;
+      const initial = (displayName[0] || 'G').toUpperCase();
+      const avatarHtml = currentUser.photoURL
+        ? `<img src="${escapeHtml(currentUser.photoURL)}" alt="" referrerpolicy="no-referrer" class="w-6 h-6 rounded-full object-cover border border-orange-200" />`
+        : `<span class="w-6 h-6 rounded-full bg-brand-500 text-white text-[11px] font-bold flex items-center justify-center">${escapeHtml(initial)}</span>`;
+
+      const statusBadge = syncStatus === 'syncing'
+        ? '<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" title="Đang đồng bộ..."></span>'
+        : syncStatus === 'error'
+          ? '<span class="w-2 h-2 rounded-full bg-rose-500" title="Lỗi đồng bộ mạng"></span>'
+          : '<span class="w-2 h-2 rounded-full bg-emerald-500" title="Đã đồng bộ lên Google"></span>';
+
+      container.innerHTML = `
+        <div class="inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-xl bg-white border border-orange-200 shadow-sm text-xs" title="${escapeHtml(currentUser.email || displayName)} • Tiến độ tự động lưu theo tài khoản Google">
+          ${avatarHtml}
+          <div class="flex items-center gap-1.5">
+            ${statusBadge}
+            <span class="font-semibold text-slate-700 max-w-[110px] truncate">${escapeHtml(shortName)}</span>
+          </div>
+          <button type="button" onclick="signOutGoogle()" class="ml-0.5 pl-1.5 border-l border-slate-200 text-[11px] font-semibold text-slate-400 hover:text-rose-500 transition">
+            Thoát
+          </button>
+        </div>
+      `;
+    }
+
+    async function signInWithGoogle() {
+      if (!fbAuth) {
+        showToast('Đang khởi tạo đăng nhập Google, thử lại sau giây lát...');
+        return;
+      }
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
-      } catch (e) {}
+        await fbAuth.signInWithPopup(provider);
+      } catch (err) {
+        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+          try {
+            await fbAuth.signInWithRedirect(provider);
+          } catch (e2) {
+            showToast('Không thể đăng nhập Google lúc này.');
+          }
+        } else if (err && err.code !== 'auth/popup-closed-by-user' && err.code !== 'auth/cancelled-popup-request') {
+          console.error('Google Sign-In error:', err);
+          showToast('Lỗi đăng nhập Google: ' + (err.code || 'Thử lại sau'));
+        }
+      }
+    }
+
+    async function signOutGoogle() {
+      if (!fbAuth) return;
+      try {
+        if (cloudUnsubscribe) {
+          cloudUnsubscribe();
+          cloudUnsubscribe = null;
+        }
+        clearTimeout(cloudSaveTimer);
+        await fbAuth.signOut();
+        showToast('Đã đăng xuất tài khoản Google');
+      } catch (err) {
+        showToast('Lỗi khi đăng xuất');
+      }
+    }
+
+    function applyCloudDataToUI(data, jumpToSavedCard = false) {
+      cloudUnitsProgress = {};
+      UNITS.forEach(u => {
+        const key = String(u.num);
+        cloudUnitsProgress[key] = (data && data.units && data.units[key]) ? { ...data.units[key] } : {};
+      });
+
+      if (jumpToSavedCard && data && data.activeUnitNum && UNITS.some(u => u.num === data.activeUnitNum)) {
+        activeUnitNum = data.activeUnitNum;
+        currentUnit = getUnitByNum(activeUnitNum);
+        CATEGORIES = currentUnit.categories;
+        CARDS = currentUnit.cards;
+        STORAGE_KEY = currentUnit.storageKey;
+        state.category = 'all';
+        state.filterUnknown = false;
+        state.deck = [...CARDS];
+        if (data.activeCardId) {
+          const foundIdx = state.deck.findIndex(c => c.id === data.activeCardId);
+          state.index = foundIdx >= 0 ? foundIdx : 0;
+        } else {
+          state.index = 0;
+        }
+        state.flipped = false;
+        updateHeaderUnitInfo();
+      }
+
+      state.progress = { ...(cloudUnitsProgress[String(activeUnitNum)] || {}) };
+      renderAll();
+    }
+
+    function initFirebaseSync() {
+      if (typeof firebase === 'undefined') return;
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        fbAuth = firebase.auth();
+        fbDb = firebase.firestore();
+
+        fbAuth.onAuthStateChanged(async (user) => {
+          if (cloudUnsubscribe) {
+            cloudUnsubscribe();
+            cloudUnsubscribe = null;
+          }
+
+          currentUser = user || null;
+
+          if (!user) {
+            cloudUnitsProgress = null;
+            syncStatus = 'guest';
+            state.progress = loadProgress();
+            renderAuthUI();
+            renderAll();
+            return;
+          }
+
+          setSyncStatus('syncing');
+
+          // Load fast local cache for this UID while Firestore connects
+          try {
+            const cachedRaw = localStorage.getItem(`snu1a_uid_${user.uid}_cache_v1`);
+            if (cachedRaw) {
+              const cached = JSON.parse(cachedRaw);
+              applyCloudDataToUI(cached, true);
+            }
+          } catch (e) {}
+
+          const docRef = getUserDocRef(user.uid);
+          try {
+            const snap = await docRef.get();
+            if (snap.exists) {
+              applyCloudDataToUI(snap.data(), true);
+              setSyncStatus('synced');
+              const name = user.displayName || user.email || 'Google';
+              showToast(`Xin chào ${name}! Đã tải tiến độ học của bạn`);
+            } else {
+              // First login for this Google account: migrate any existing local guest progress
+              const initialUnits = {};
+              let hasGuestProgress = false;
+              UNITS.forEach(u => {
+                const localProg = loadLocalProgressRaw(u.storageKey);
+                initialUnits[String(u.num)] = localProg;
+                if (Object.keys(localProg).length > 0) hasGuestProgress = true;
+              });
+              cloudUnitsProgress = initialUnits;
+              state.progress = { ...(cloudUnitsProgress[String(activeUnitNum)] || {}) };
+              await docRef.set({
+                activeUnitNum: activeUnitNum,
+                activeCardId: state.deck[state.index]?.id || null,
+                units: cloudUnitsProgress,
+                email: user.email || '',
+                displayName: user.displayName || '',
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              });
+              setSyncStatus('synced');
+              renderAll();
+              const name = user.displayName || user.email || 'Google';
+              showToast(hasGuestProgress
+                ? `Xin chào ${name}! Đã lưu tiến độ hiện tại lên tài khoản Google`
+                : `Xin chào ${name}! Tiến độ sẽ tự động đồng bộ theo tài khoản Google`);
+            }
+
+            // Listen for real-time updates across devices (phone <-> PC)
+            let isFirstSnap = true;
+            cloudUnsubscribe = docRef.onSnapshot((liveSnap) => {
+              if (isFirstSnap) { isFirstSnap = false; return; }
+              if (liveSnap.exists && !liveSnap.metadata.hasPendingWrites) {
+                applyCloudDataToUI(liveSnap.data(), false);
+                setSyncStatus('synced');
+              }
+            }, (err) => {
+              console.warn('Firestore snapshot warning:', err);
+            });
+          } catch (err) {
+            console.error('Firestore load error:', err);
+            cloudUnitsProgress = {};
+            UNITS.forEach(u => { cloudUnitsProgress[String(u.num)] = {}; });
+            setSyncStatus('error');
+            showToast('Đăng nhập thành công nhưng chưa kết nối được dữ liệu mây.');
+          }
+        });
+      } catch (err) {
+        console.error('Firebase init error:', err);
+      }
     }
 
     let state = {
@@ -5355,6 +5662,7 @@
       state.index = (state.index + 1) % state.deck.length;
       state.flipped = false;
       renderFlashcard();
+      scheduleCloudSave(700);
       if (state.autoPlay) autoPlayCurrentCard();
     }
 
@@ -5364,6 +5672,7 @@
       state.index = (state.index - 1 + state.deck.length) % state.deck.length;
       state.flipped = false;
       renderFlashcard();
+      scheduleCloudSave(700);
       if (state.autoPlay) autoPlayCurrentCard();
     }
 
@@ -5528,6 +5837,7 @@
       if (state.appMode === 'quiz') {
         nextQuizQuestion();
       }
+      scheduleCloudSave(500);
       showToast(`Đã chuyển sang Bài ${currentUnit.num}: ${currentUnit.krTitle} (${currentUnit.viTitle})`);
     }
 
@@ -5983,6 +6293,7 @@
       setAppMode('flashcard');
       renderCategoryTabs();
       renderFlashcard();
+      scheduleCloudSave(500);
     }
 
     function renderAll() {
@@ -6055,7 +6366,9 @@
     // Khởi tạo ứng dụng khi tải trang
     window.addEventListener('DOMContentLoaded', () => {
       updateHeaderUnitInfo();
+      renderAuthUI();
       renderAll();
+      initFirebaseSync();
     });
   </script>
 </body>
